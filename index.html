@@ -1,221 +1,1515 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TasTaj Studio</title>
-    <style>
-        :root {
-            --bg-color: #f4f4f9;
-            --panel-bg: #ffffff;
-            --text-color: #333333;
-            --accent-color: #4a90e2;
-            --border-color: #dddddd;
-            --shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TasTaj Studio — Pro Vector Pattern, Textile & Seamless Design Suite</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1120;--ink-sub:#1e293b;--mute:#475569;--line:#cbd5e1;--line-strong:#94a3b8;
+  --bg:#e2e8f0;--panel:#ffffff;--subpanel:#f1f5f9;--card:#ffffff;
+  --acc:#0f766e;--acc-hover:#115e59;--acc-soft:#ccfbf1;--acc-border:#2dd4bf;
+  --slot-bg:#f8fafc;--slot-border:#94a3b8;--slot-focus:#0f766e;
+  --gold:#b45309;--danger:#be123c;--shadow:0 20px 50px -12px rgba(15,23,42,.22);
+  --glass:rgba(255,255,255,.94);
+}
+body.dark{
+  --ink:#f8fafc;--ink-sub:#cbd5e1;--mute:#94a3b8;--line:#1e293b;--line-strong:#334155;
+  --bg:#060913;--panel:#0d1322;--subpanel:#131b2e;--card:#111827;
+  --acc:#14b8a6;--acc-hover:#2dd4bf;--acc-soft:#0f292e;--acc-border:#115e59;
+  --slot-bg:#131b2e;--slot-border:#334155;--slot-focus:#14b8a6;
+  --gold:#f59e0b;--danger:#fb7185;--shadow:0 24px 60px -12px rgba(0,0,0,.75);
+  --glass:rgba(13,19,34,.92);
+}
+*{box-sizing:border-box}
+body{margin:0;font:12.5px/1.45 Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;height:100vh;overflow:hidden}
 
-        body.dark {
-            --bg-color: #1a1a1a;
-            --panel-bg: #2d2d2d;
-            --text-color: #e0e0e0;
-            --accent-color: #5dade2;
-            --border-color: #444444;
-            --shadow: 0 4px 6px rgba(0,0,0,0.3);
-        }
+/* Top Header */
+header.topbar{
+  height:58px;background:var(--glass);backdrop-filter:blur(12px);
+  border-bottom:1.5px solid var(--line);padding:0 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-shrink:0;z-index:30;
+}
+.brand-left{display:flex;align-items:center;gap:12px}
+.logo-emblem{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,#0f766e 0%,#0369a1 60%,#4338ca 100%);
+  display:flex;align-items:center;justify-content:center;color:#fff;
+  font:800 13.5px "Plus Jakarta Sans",sans-serif;letter-spacing:-.5px;
+  box-shadow:0 4px 12px rgba(15,118,110,.3);overflow:hidden;border:1.5px solid var(--acc-border);
+  position:relative;flex-shrink:0;
+}
+.brand-name{
+  font:800 17px "Plus Jakarta Sans",sans-serif;letter-spacing:-.3px;margin:0;
+  color:var(--ink);
+}
+.brand-sub{font-size:11.5px;color:var(--mute);border-left:1.5px solid var(--line);padding-left:12px;font-weight:600}
+.top-actions{display:flex;align-items:center;gap:8px}
+.top-btn{
+  border:1.5px solid var(--line-strong);background:var(--panel);color:var(--ink);border-radius:9px;
+  padding:7px 13px;font:600 12px Inter,sans-serif;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:all .15s ease;
+}
+.top-btn:hover{border-color:var(--acc);color:var(--acc);background:var(--slot-bg)}
+.top-btn.active{background:var(--acc);color:#fff;border-color:var(--acc);box-shadow:0 4px 12px rgba(15,118,110,.28)}
+.top-btn.warn{border-color:var(--danger);color:var(--danger)}
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: sans-serif; background: var(--bg-color); color: var(--text-color); display: flex; height: 100vh; overflow: hidden; }
+/* Workspace */
+.workspace{display:grid;grid-template-columns:435px 1fr;flex:1;min-height:0}
+aside{background:var(--panel);border-right:1.5px solid var(--line);overflow-y:auto;padding:14px 18px 64px}
+aside::-webkit-scrollbar{width:6px}
+aside::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:4px}
 
-        /* Sidebar Console */
-        #console { width: 320px; background: var(--panel-bg); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; height: 100%; overflow-y: auto; }
-        .header { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid var(--border-color); font-weight: bold; font-size: 1.2rem; }
-        .section { padding: 15px; border-bottom: 1px solid var(--border-color); }
-        .section-title { font-size: 0.9rem; text-transform: uppercase; margin-bottom: 10px; color: var(--accent-color); font-weight: bold; }
-        select, input, button { width: 100%; padding: 8px; margin-bottom: 10px; border-radius: 4px; border: 1px solid var(--border-color); background: var(--panel-bg); color: var(--text-color); }
-        button { background: var(--accent-color); color: white; border: none; cursor: pointer; font-weight: bold; }
-        button:hover { opacity: 0.9; }
+/* Accordion / Highlighted Console Sections */
+.acc-section{
+  background:var(--slot-bg);border:1.5px solid var(--slot-border);border-radius:11px;
+  margin-bottom:11px;overflow:hidden;transition:border-color .15s,box-shadow .15s;
+}
+.acc-section:focus-within,.acc-section.open{border-color:var(--line-strong);box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.acc-head{
+  width:100%;background:var(--subpanel);border:0;padding:10px 13px;
+  display:flex;justify-content:space-between;align-items:center;cursor:pointer;
+  font:700 11px "Plus Jakarta Sans",sans-serif;text-transform:uppercase;letter-spacing:.65px;
+  color:var(--ink);text-align:left;
+}
+.acc-head:hover{background:var(--acc-soft);color:var(--acc)}
+.acc-title-wrap{display:flex;align-items:center;gap:7px}
+.acc-chev{font-size:12px;color:var(--mute);transition:transform .2s}
+.acc-section.open .acc-chev{transform:rotate(180deg);color:var(--acc)}
+.acc-body{padding:11px 13px 13px;display:none;background:var(--panel);border-top:1px solid var(--line)}
+.acc-section.open .acc-body{display:block}
 
-        /* Canvas Area */
-        #viewport { flex-grow: 1; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background-image: radial-gradient(#aaa 1px, transparent 1px); background-size: 20px 20px; }
-        #canvas { background: white; box-shadow: var(--shadow); position: relative; cursor: crosshair; }
-        
-        /* Floating Controls */
-        #float-bar { position: absolute; top: 15px; background: var(--panel-bg); padding: 10px; border-radius: 8px; box-shadow: var(--shadow); display: flex; gap: 10px; }
-    </style>
+.badge-pill{background:var(--acc-soft);color:var(--acc);border:1px solid var(--acc);padding:2px 7px;border-radius:99px;font-size:10px;font-weight:700}
+
+label{display:block;font-weight:600;font-size:11.8px;margin:9px 0 4px;color:var(--ink-sub)}
+label span{float:right;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+select,input[type=number],input[type=text]{
+  width:100%;padding:8px 10px;border:1.5px solid var(--slot-border);border-radius:8px;
+  font:600 12.2px Inter,sans-serif;background:var(--slot-bg);color:var(--ink);transition:border .15s,background .15s;
+}
+select:hover,input[type=number]:hover,input[type=text]:hover{border-color:var(--acc);background:var(--panel)}
+select:focus,input:focus{outline:none;border-color:var(--slot-focus);background:var(--panel);box-shadow:0 0 0 3px var(--acc-soft)}
+input[type=range]{width:100%;accent-color:var(--acc);margin:3px 0;cursor:pointer}
+.row{display:flex;gap:8px}.row>*{flex:1}
+
+/* Highlighted Slot Cards */
+.slot-card{
+  background:var(--slot-bg);border:1.5px solid var(--slot-border);border-radius:9px;
+  padding:9px 11px;margin-top:8px;transition:border-color .15s;
+}
+.slot-card:first-child{margin-top:0}
+.slot-card:hover{border-color:var(--acc)}
+.slot-card.primary{background:var(--acc-soft);border:1.5px solid var(--acc)}
+.chk{display:flex;align-items:center;gap:8px;margin:7px 0 0;font-weight:600;font-size:12px;color:var(--ink);cursor:pointer}
+.slot-card .chk:first-child{margin-top:0}
+.slot-card.primary .chk{color:var(--ink);font-weight:700}
+.hint{font-size:11px;color:var(--mute);margin-top:5px;line-height:1.4}
+
+/* Presets Chips */
+.chips{display:flex;flex-wrap:wrap;gap:5px;max-height:142px;overflow-y:auto;padding-right:2px}
+.chip{
+  border:1.5px solid var(--slot-border);background:var(--slot-bg);border-radius:999px;
+  padding:4.5px 10px;font:600 11.2px Inter,sans-serif;cursor:pointer;color:var(--ink);
+  display:inline-flex;align-items:center;gap:6px;transition:all .14s;
+}
+.chip i{display:inline-flex}.chip i b{width:8px;height:8px;border-radius:50%;display:block;margin-right:-2px;border:1px solid rgba(15,23,42,.25)}
+.chip:hover,.chip.active{border-color:var(--acc);background:var(--acc);color:#fff}
+
+/* Upload Zones */
+.upload-zone{
+  border:1.5px dashed var(--acc);background:var(--slot-bg);border-radius:9px;padding:10px;
+  text-align:center;cursor:pointer;transition:all .15s;margin-top:8px;display:block;
+}
+.upload-zone:hover{background:var(--acc-soft)}
+.upload-title{font-weight:700;font-size:12px;color:var(--acc)}
+.upload-sub{font-size:10.8px;color:var(--mute);margin-top:2px}
+.custom-uploads-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.up-chip{
+  display:inline-flex;align-items:center;gap:6px;background:var(--slot-bg);border:1.5px solid var(--slot-border);
+  border-radius:7px;padding:4px 8px;font-size:11px;font-weight:600;cursor:pointer;
+}
+.up-chip.active{border-color:var(--acc);background:var(--acc-soft);color:var(--acc)}
+.up-chip svg,.up-chip img{width:18px;height:18px;object-fit:contain;border-radius:3px}
+
+/* Shape Picker & Layer Stack */
+.preview-strip{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;background:var(--slot-bg);border:1.5px solid var(--slot-border);border-radius:9px;padding:8px;margin-top:8px}
+.shape-thumb{width:64px;height:64px;border-radius:8px;border:1.5px solid var(--slot-border);background:var(--panel);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.shape-thumb svg,.shape-thumb img{width:46px;height:46px;object-fit:contain}
+.grid-gallery{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:8px;max-height:108px;overflow-y:auto;background:var(--slot-bg);border:1.5px solid var(--slot-border);border-radius:8px;padding:5px}
+.g-item{aspect-ratio:1;border:1.5px solid var(--line);border-radius:6px;background:var(--panel);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:2px}
+.g-item svg,.g-item img{width:100%;height:100%;object-fit:contain}
+.g-item:hover,.g-item.selected{border-color:var(--acc);background:var(--acc-soft)}
+
+.layer-list{margin-top:7px;display:flex;flex-direction:column;gap:5px;max-height:165px;overflow-y:auto}
+.layer-item{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--slot-bg);border:1.5px solid var(--slot-border);border-radius:8px;padding:5px 8px;font-size:11.5px}
+.layer-item.off{opacity:.48}
+.layer-left{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+.layer-mini{width:22px;height:22px;border-radius:5px;border:1px solid var(--slot-border);background:var(--panel);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.layer-mini svg,.layer-mini img{width:16px;height:16px;object-fit:contain}
+.layer-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-btn{border:1.5px solid var(--slot-border);background:var(--panel);color:var(--ink);border-radius:5px;padding:2px 6px;font:700 10.5px Inter,sans-serif;cursor:pointer}
+.mini-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+.cols{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.cols div{text-align:center;font-size:11px;color:var(--ink-sub);font-weight:700}
+.cols input{width:100%;height:36px;padding:0;border:1.5px solid var(--slot-border);border-radius:8px;background:var(--panel);cursor:pointer}
+
+button.btn{
+  width:100%;border:0;border-radius:9px;padding:9.5px 13px;font:700 12.5px "Plus Jakarta Sans",sans-serif;
+  cursor:pointer;background:linear-gradient(135deg,var(--acc),#0369a1);color:#fff;margin-top:7px;
+  box-shadow:0 4px 12px rgba(15,118,110,.22);transition:all .14s;
+}
+button.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+button.btn.alt{background:var(--slot-bg);color:var(--ink);border:1.5px solid var(--slot-border);box-shadow:none}
+button.btn.alt:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
+button.btn.sm{padding:6px 8px;font-size:11.5px;margin-top:6px;box-shadow:none}
+
+/* Main Stage */
+main{display:flex;flex-direction:column;min-width:0;padding:16px 20px;background:radial-gradient(circle at top right,rgba(15,118,110,.08),transparent 45%),var(--bg)}
+#box{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+#stage{box-shadow:var(--shadow);background:repeating-conic-gradient(#cbd5e1 0 25%,#fff 0 50%) 0 0/16px 16px;overflow:hidden;border-radius:6px;position:relative;border:1.5px solid var(--line-strong)}
+#stage svg{display:block;width:100%;height:100%}
+#stage.manual-on{outline:2px dashed var(--acc);outline-offset:5px;cursor:crosshair}
+#stage.manual-on .editable-el{cursor:move}
+#stage.manual-on .editable-el:hover{filter:drop-shadow(0 0 5px rgba(15,118,110,.95))}
+#stage.manual-on .editable-el.selected-el{outline:2px solid #d97706;filter:drop-shadow(0 0 6px rgba(217,119,6,.95))}
+
+/* Drag-Select Marquee Box */
+.marquee-box{
+  position:fixed;
+  border:1.5px solid var(--acc);
+  background:rgba(15,118,110,.16);
+  pointer-events:none;
+  z-index:999;
+  display:none;
+  border-radius:2px;
+}
+
+.bar{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;
+  color:var(--ink);font-size:12px;font-weight:600;background:var(--panel);
+  padding:8px 14px;border-radius:9px;border:1.5px solid var(--line-strong);
+}
+.note{font-size:11px;color:var(--mute);margin-top:5px}
+@media(max-width:960px){body{height:auto;overflow:auto}.brand-sub{display:none}.workspace{display:block}main{padding:12px;position:sticky;top:58px;z-index:5}#box{height:44vh;flex:none}aside{border:0;overflow:visible}}
+</style>
 </head>
 <body>
 
-<div id="console">
-    <div class="header">
-        <span>TasTaj Studio</span>
-        <button style="width: auto;" onclick="toggleTheme()">☀️/🌙</button>
-    </div>
+<div class="marquee-box" id="marqueeBox"></div>
 
-    <!-- Mode Select -->
-    <div class="section">
-        <div class="section-title">Mode & Engine</div>
-        <select id="engine-select" onchange="render()">
-            <optgroup label="Textiles">
-                <option value="ajrak">Ajrak</option>
-                <option value="ikat">Woven Ikat</option>
-                <option value="batik">Wax Batik</option>
-                <option value="shibori">Tie-Dye & Shibori</option>
-            </optgroup>
-            <optgroup label="Geometric & Seasonal">
-                <option value="argyle">Argyle Plaid</option>
-                <option value="mandala">Mandala</option>
-                <option value="winter">Winter Season</option>
-            </optgroup>
-            <option value="blank">Blank Page (Layers)</option>
-        </select>
-        <div id="layer-controls" style="display: none;">
-            <button onclick="document.getElementById('file-input').click()">+ Layer (SVG/PNG)</button>
-            <input type="file" id="file-input" style="display: none;" accept="image/*,.svg" onchange="addLayer(this)">
-            <button onclick="clearLayers()">Clear Layers</button>
+<header class="topbar">
+  <div class="brand-left">
+    <div class="logo-emblem" id="brandLogoBtn">
+      <span id="defaultEmblemText">TS</span>
+    </div>
+    <div>
+      <h1 class="brand-name">TasTaj Studio</h1>
+    </div>
+    <span class="brand-sub">Vector Pattern, Textile &amp; 1:1 Seamless Tile Suite</span>
+  </div>
+  <div class="top-actions">
+    <button type="button" class="top-btn" id="manualTopBtn">Manual Edit: OFF</button>
+    <button type="button" class="top-btn warn" id="resetManualTopBtn" style="display:none">Reset Manual</button>
+    <button type="button" class="top-btn" id="darkToggle">Dark Mode</button>
+  </div>
+</header>
+
+<div class="workspace">
+<aside>
+  <!-- Section 1: Studio Presets -->
+  <div class="acc-section open">
+    <button type="button" class="acc-head">
+      <span class="acc-title-wrap">1. Studio Presets <span class="badge-pill">22+</span></span>
+      <span class="acc-chev">&#9662;</span>
+    </button>
+    <div class="acc-body">
+      <div class="chips" id="themes"></div>
+    </div>
+  </div>
+
+  <!-- Section 2: Seamless, Layers & Cursor Edit -->
+  <div class="acc-section open">
+    <button type="button" class="acc-head">
+      <span class="acc-title-wrap">2. Seamless, Layers &amp; Cursor Edit</span>
+      <span class="acc-chev">&#9662;</span>
+    </button>
+    <div class="acc-body">
+      <div class="slot-card primary">
+        <label class="chk">
+          <input type="checkbox" id="seamless">
+          <span>Seamless Tile Mode (1:1 Edge-Aligned Repeat)</span>
+        </label>
+      </div>
+      <div class="slot-card">
+        <label class="chk">
+          <input type="checkbox" id="inbuiltToggle" checked>
+          <span>Inbuilt Accents / Secondary Layers (On / Off)</span>
+        </label>
+        <label class="chk">
+          <input type="checkbox" id="manualMode">
+          <span>Manual Cursor Edit (Drag Box Select, Move &amp; Delete)</span>
+        </label>
+        <div id="manualBtns" style="display:none;margin-top:8px">
+          <div class="row">
+            <button type="button" class="btn alt sm" id="delSelectedEl">Delete Selected (<span id="selCountBadge">0</span>)</button>
+            <button type="button" class="btn alt sm" id="clearSelBtn">Clear Selection</button>
+            <button type="button" class="btn alt sm" id="resetManualBtn">Reset All</button>
+          </div>
+          <div class="hint">Drag from one corner to another on empty canvas to box-select multiple items, then press Delete or click Delete Selected.</div>
         </div>
+      </div>
     </div>
+  </div>
 
-    <!-- Seed & Shuffle -->
-    <div class="section">
-        <div class="section-title">Seed Controller</div>
-        <input type="number" id="seed-input" value="12345" onchange="render()">
-        <button onclick="shuffleSeed()">Shuffle Seed</button>
-    </div>
+  <!-- Section 3: Pattern & Textile Engine -->
+  <div class="acc-section open">
+    <button type="button" class="acc-head">
+      <span class="acc-title-wrap">3. Pattern &amp; Textile Engine</span>
+      <span class="acc-chev">&#9662;</span>
+    </button>
+    <div class="acc-body">
+      <label for="mode" style="margin-top:0">Category / Mode</label>
+      <select id="mode">
+        <optgroup label="Blank Page">
+          <option value="blank_studio">Blank Page (Completely Empty — Add via + Layer)</option>
+        </optgroup>
+        <optgroup label="Heritage, Ajrak &amp; Medallions">
+          <option value="ajrak">Ajrak Rosette, Paisley &amp; Border</option>
+          <option value="islamic">Islamic Geometric &amp; Mughal Jaal</option>
+          <option value="damask">Damask Royal Medallion</option>
+          <option value="paisley">Paisley &amp; Boteh Textile</option>
+          <option value="mandala">Mandala (Sacred Symmetry)</option>
+        </optgroup>
+        <optgroup label="Textiles, Ikat, Batik &amp; Tie-Dye">
+          <option value="ikat">Ikat Woven Textile</option>
+          <option value="batik">Traditional Wax Batik (6 Styles)</option>
+          <option value="tiedye">Tie-Dye &amp; Shibori (6 Styles)</option>
+          <option value="argyle">Argyle &amp; Diagonal Plaid</option>
+          <option value="gingham">Gingham, Tartan Plaid &amp; Check</option>
+          <option value="patchwork">Patchwork Quilt Blocks</option>
+          <option value="tribal">Aztec &amp; Tribal Geometry</option>
+        </optgroup>
+        <optgroup label="Floral, Seasonal &amp; Modern">
+          <option value="floral">Floral, Scalloped &amp; Botanical</option>
+          <option value="tropical">Tropical Leaves &amp; Jungle</option>
+          <option value="winter">Winter Snow, Christmas &amp; Autumn</option>
+          <option value="abstract">Abstract, Memphis &amp; Terrazzo</option>
+          <option value="ombre">Ombre &amp; Halftone Gradient</option>
+        </optgroup>
+        <optgroup label="Radial, Grid, Waves &amp; Tools">
+          <option value="sunburst">Sunburst Rays &amp; Starburst</option>
+          <option value="swirl">Smooth Swirl &amp; Spiral</option>
+          <option value="grid">Shape Grid &amp; Polka / Micro Dot</option>
+          <option value="scatter">Balanced Organic Scatter</option>
+          <option value="chevron">Chevron, Zigzag &amp; Stripes</option>
+          <option value="waves">Uniform &amp; Scallop Waves</option>
+          <option value="mosaic">Triangle &amp; Diamond Mosaic</option>
+          <option value="valentine">Valentine &amp; Romantic</option>
+          <option value="badge">Tool: Badge / Emblem / Sticker</option>
+          <option value="border">Tool: Ornamental Frame &amp; Border</option>
+          <option value="swatch">Tool: Brand Swatch &amp; Pattern Sheet</option>
+        </optgroup>
+      </select>
 
-    <!-- Color Palette -->
-    <div class="section">
-        <div class="section-title">Color Palette</div>
-        <input type="color" id="col1" value="#1a365d" onchange="render()">
-        <input type="color" id="col2" value="#dd6b20" onchange="render()">
-        <input type="color" id="col3" value="#ffffff" onchange="render()">
-        <button onclick="generatePalette()">Randomize Palette</button>
+      <label for="variant">Style Variant</label>
+      <select id="variant"></select>
     </div>
+  </div>
 
-    <!-- Storage & Export -->
-    <div class="section">
-        <div class="section-title">Actions</div>
-        <button onclick="saveProject()">Save to Storage</button>
-        <button onclick="loadProject()">Load from Storage</button>
-        <button onclick="exportImage('svg')">Export SVG</button>
-        <button onclick="exportImage('png')">Export PNG</button>
-    </div>
-</div>
+  <!-- Section 4: Shape Library & Layers -->
+  <div class="acc-section open">
+    <button type="button" class="acc-head">
+      <span class="acc-title-wrap">4. Shape Library &amp; Layers <span class="badge-pill">1,020+</span></span>
+      <span class="acc-chev">&#9662;</span>
+    </button>
+    <div class="acc-body">
+      <div class="row">
+        <div>
+          <label for="shapeCat" style="margin-top:0">Category</label>
+          <select id="shapeCat">
+            <option value="all">All Shapes (1,020+)</option>
+            <option value="custom">Uploaded Custom Motifs</option>
+            <option value="floral">Floral &amp; Bloom (200)</option>
+            <option value="hearts">Hearts Collection (120)</option>
+            <option value="seasonal">Winter, Xmas &amp; Autumn (180)</option>
+            <option value="animals">Animal Heads (100)</option>
+            <option value="organic">Blobs &amp; Organic (140)</option>
+            <option value="geo">Geo, Stars &amp; Motifs (160)</option>
+            <option value="mandala">Mandala &amp; Paisley (120+)</option>
+          </select>
+        </div>
+        <div>
+          <label for="shapeSearch" style="margin-top:0">Search</label>
+          <input type="text" id="shapeSearch" placeholder="heart, tree, leaf...">
+        </div>
+      </div>
 
-<div id="viewport">
-    <div id="float-bar">
-        <span>Zoom:</span>
-        <input type="range" id="zoom" min="0.5" max="2" step="0.1" value="1" oninput="scaleCanvas()">
+      <label class="upload-zone" for="motifUpload">
+        <div class="upload-title">+ Upload Custom Shape (SVG / PNG / JPG)</div>
+        <div class="upload-sub">Select your shape &amp; click "+ Layer" to place on Blank Page or pattern</div>
+        <input type="file" id="motifUpload" accept=".svg,image/svg+xml,image/png,image/jpeg,image/webp" style="display:none">
+      </label>
+      <div class="custom-uploads-list" id="customUploads"></div>
+
+      <div class="preview-strip">
+        <div class="shape-thumb" id="shapeThumb"></div>
+        <div>
+          <label for="shape" style="margin-top:0">Active Shape</label>
+          <select id="shape"></select>
+          <div class="note" id="shapeInfo" style="margin-top:3px">Shape #1</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button type="button" class="btn alt sm" id="prevShape">&larr; Prev</button>
+        <button type="button" class="btn alt sm" id="randShape">Random</button>
+        <button type="button" class="btn alt sm" id="nextShape">Next &rarr;</button>
+        <button type="button" class="btn sm" id="addLayer">+ Layer</button>
+      </div>
+
+      <div class="grid-gallery" id="gridGallery"></div>
+
+      <label style="margin-top:9px">Active Shape Layers</label>
+      <div class="layer-list" id="layerList"></div>
     </div>
-    <div id="canvas" style="width: 500px; height: 500px;"></div>
+  </div>
+
+  <!-- Section 5: Spacing, Curve & Layout -->
+  <div class="acc-section">
+    <button type="button" class="acc-head">
+      <span class="acc-title-wrap">5. Spacing, Curve &amp; Layout</span>
+      <span class="acc-chev">&#9662;</span>
+    </button>
+    <div class="acc-body">
+      <label for="ratio" style="margin-top:0">Canvas Ratio</label>
+      <select id="ratio">
+        <option value="1">1:1 Square</option>
+        <option value="1.3333">4:3 Landscape</option>
+        <option value="1.5">3:2 Landscape</option>
+        <option value="1.7778" selected>16:9 Wide</option>
+        <option value="0.75">3:4 Portrait</option>
+        <option value="0.5625">9:16 Story</option>
+      </select>
+
+      <div id="sliders"></div>
+
+      <label class="chk"><input type="checkbox" id="uniformGap" checked> Equal / Uniform Wave &amp; Grid Spacing</label>
+
+      <label for="order">Color Distribution</label>
+      <select id="order">
+        <option value="seq">Sequential Palette Order</option>
+        <option value="alt">Alternating Row / Column</option>
+        <option value="rand">Random Palette Mix</option>
+      </select>
+
+      <label class="chk"><input type="checkbox" id="outline"> Outline / Stroke Mode Only</label>
+      <label class="chk"><input type="checkbox" id="offset" checked> Brick / Half-Drop Offset</label>
+
+      <div class="row" style="margin-top:8px">
+        <div>
+          <label for="seed" style="margin-top:0">Pattern Seed</label>
+          <input type="number" id="seed" value="1024" min="1" max="999999">
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn alt" id="shuffle">Shuffle Seed</button>
+        <button type="button" class="btn alt" id="rpal">Harmonious Palette</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 6: Palette & High-Res Export -->
+  <div class="acc-section open">
+    <button type="button" class="acc-head">
+      <span class="acc-title-wrap">6. Color Palette &amp; Export</span>
+      <span class="acc-chev">&#9662;</span>
+    </button>
+    <div class="acc-body">
+      <div class="cols" id="cols"></div>
+      <label class="chk"><input type="checkbox" id="transp"> Transparent Background</label>
+      <label class="chk"><input type="checkbox" id="clip" checked> Clip to Canvas / Safe Frame</label>
+
+      <label for="expW">Export Width</label>
+      <select id="expW">
+        <option value="2000">2000 px</option>
+        <option value="3000">3000 px</option>
+        <option value="4000" selected>4000 px (Print / Stock)</option>
+        <option value="6000">6000 px</option>
+        <option value="8000">8000 px (Ultra HD)</option>
+      </select>
+      <div class="note" id="dim"></div>
+      <button type="button" class="btn" id="dSvg">Download Vector SVG</button>
+      <button type="button" class="btn" id="dPng">Download PNG</button>
+      <button type="button" class="btn alt" id="dJpg">Download JPG</button>
+    </div>
+  </div>
+</aside>
+
+<main>
+  <div id="box"><div id="stage"></div></div>
+  <div class="bar"><span id="msg">Ready</span><span id="size"></span></div>
+</main>
 </div>
 
 <script>
-    // Theme Toggle
-    function toggleTheme() { document.body.classList.toggle('dark'); }
+const $=s=>document.querySelector(s), n=v=>Math.round(v*100)/100;
+const pts=(c,ro,ri,off=-90)=>{const a=[],m=ri?c*2:c;for(let i=0;i<m;i++){const t=(ri?i*Math.PI/c:i*2*Math.PI/c)+off*Math.PI/180,r=ri&&i%2?ri:ro;a.push((Math.cos(t)*r).toFixed(3)+','+(Math.sin(t)*r).toFixed(3))}return a.join(' ')};
 
-    // Seed Management
-    function shuffleSeed() {
-        document.getElementById('seed-input').value = Math.floor(Math.random() * 99999);
-        render();
+// Accordion Toggle
+document.querySelectorAll('.acc-head').forEach(btn=>{
+ btn.onclick=()=>btn.parentElement.classList.toggle('open');
+});
+
+// ==========================================
+// 1. 1,020+ VECTOR SHAPE LIBRARY + CUSTOM UPLOADS
+// ==========================================
+const SHAPES=[];
+const CUSTOM_MOTIFS=[];
+function addShape(id,name,cat,svg,isRaster=false){SHAPES.push({id,name,cat,svg,isRaster})}
+
+// Core Named Shapes
+addShape('circle','Circle Dot','geo','<circle r="1"/>');
+addShape('square','Square','geo','<rect x="-.82" y="-.82" width="1.64" height="1.64"/>');
+addShape('rounded','Rounded Square','geo','<rect x="-.85" y="-.85" width="1.7" height="1.7" rx=".42"/>');
+addShape('diamond','Diamond','geo',`<polygon points="${pts(4,1.12)}"/>`);
+addShape('triangle','Triangle','geo',`<polygon points="${pts(3,1.15)}"/>`);
+addShape('hexagon','Hexagon','geo',`<polygon points="${pts(6,1.02)}"/>`);
+addShape('star5','Star 5-Point','geo',`<polygon points="${pts(5,1.12,.45)}"/>`);
+addShape('star8','Star 8-Point','geo',`<polygon points="${pts(8,1.12,.58)}"/>`);
+addShape('star12','Star 12-Point','geo',`<polygon points="${pts(12,1.12,.66)}"/>`);
+addShape('paisley1','Ajrak Paisley Boteh','mandala','<path d="M0-1C.68-.95 1.05-.25 .82 .45C.62 .98-.05 1.08-.52 .78C-.92 .52-.85-.05-.42-.28C-.12-.45-.18-.85 0-1Z"/>');
+addShape('paisley2','Curved Paisley Vine','mandala','<path d="M-.1-1C.75-.9 1.1-.1 .75 .6C.45 1.1-.35 1.05-.68 .62C-.95 .25-.72-.28-.32-.42C.05-.55-.35-.85-.1-1Z"/>');
+addShape('heart_main','Classic Heart','hearts','<path d="M0 .9C-1.15 .1-1.05-.85-.5-.85-.2-.85 0-.65 0-.45 0-.65 .2-.85 .5-.85 1.05-.85 1.15 .1 0 .9Z"/>');
+addShape('xmas_tree1','Christmas Pine Tree','seasonal','<polygon points="0,-1.05 .55,-0.25 .25,-0.25 .75,0.42 .32,0.42 .92,0.95 -0.92,0.95 -0.32,0.42 -0.75,0.42 -0.25,-0.25 -0.55,-0.25"/>');
+addShape('deer_head','Deer Head & Antlers','animals','<path d="M0-0.15C.32-0.15 .48 .15 .42 .55C.36 .88 .12 1.02 0 1.02C-.12 1-.36 .88-.42 .55C-.48 .15-.32-0.15 0-0.15ZM-.22-0.12L-.68-0.75M-.45-0.44L-.78-0.38M-.35-0.3L-.52-0.88M.22-0.12L.68-0.75M.45-0.44L.78-0.38M.35-0.3L.52-0.88"/>');
+addShape('tiger_head','Tiger Head Silhouette','animals','<path d="M0-0.95L.35-0.65L.82-0.75L.72-0.22L.95 .22L.62 .78L0 1.02L-.62 .78L-.95 .22L-.72-.22L-.82-0.75L-.35-0.65Z"/>');
+
+// 200 Floral & Bloom
+for(let i=1;i<=200;i++){
+ const petals=4+(i%10), inner=0.2+(i%5)*0.07, round=0.32+(i%7)*0.08;
+ let d='';
+ for(let p=0;p<petals;p++){
+  const a1=(p*2*Math.PI)/petals, a2=((p+0.5)*2*Math.PI)/petals, a3=((p+1)*2*Math.PI)/petals;
+  const x1=Math.cos(a1)*inner, y1=Math.sin(a1)*inner, cx=Math.cos(a2)*1.06, cy=Math.sin(a2)*1.06, x2=Math.cos(a3)*inner, y2=Math.sin(a3)*inner;
+  const c1x=Math.cos(a1+0.24)*round*1.2, c1y=Math.sin(a1+0.24)*round*1.2, c2x=Math.cos(a3-0.24)*round*1.2, c2y=Math.sin(a3-0.24)*round*1.2;
+  d+=(p===0?`M${n(x1)} ${n(y1)}`:'')+` C${n(c1x)} ${n(c1y)} ${n(cx)} ${n(cy)} ${n(cx)} ${n(cy)} C${n(cx)} ${n(cy)} ${n(c2x)} ${n(c2y)} ${n(x2)} ${n(y2)}`;
+ }
+ addShape(`fl_${i}`,`Floral Bloom #${i} (${petals}-Petal)`,'floral',`<path d="${d}Z"/>`);
+}
+
+// 120 Hearts
+for(let i=1;i<=120;i++){
+ const w=0.85+(i%5)*0.12, dip=0.35+(i%4)*0.1, tip=0.82+(i%4)*0.06;
+ const d=`M0 ${n(tip)} C${n(-w*1.25)} ${n(0.1)} ${n(-w*1.15)} ${n(-0.85)} ${n(-w*0.5)} ${n(-0.85)} C${n(-w*0.18)} ${n(-0.85)} 0 ${n(-0.65+dip*0.3)} 0 ${n(-0.45)} C0 ${n(-0.65+dip*0.3)} ${n(w*0.18)} ${n(-0.85)} ${n(w*0.5)} ${n(-0.85)} C${n(w*1.15)} ${n(-0.85)} ${n(w*1.25)} ${n(0.1)} 0 ${n(tip)} Z`;
+ addShape(`hrt_${i}`,`Heart Style #${i}`,'hearts',`<path d="${d}"/>`);
+}
+
+// 180 Seasonal (Winter Snowflakes, Christmas Trees, Veined Autumn Leaves)
+for(let i=1;i<=180;i++){
+ const kind=i%3;
+ if(kind===1){
+  const arms=6+(i%3)*2, rOut=1.02;
+  let sSvg='';
+  for(let a=0;a<arms;a++){
+   const ang=(a*360)/arms;
+   sSvg+=`<line x1="0" y1="0" x2="0" y2="${n(-rOut)}" stroke="currentColor" stroke-width=".11" stroke-linecap="round" transform="rotate(${ang})"/><line x1="0" y1="${n(-rOut*.55)}" x2=".26" y2="${n(-rOut*.78)}" stroke="currentColor" stroke-width=".09" stroke-linecap="round" transform="rotate(${ang})"/><line x1="0" y1="${n(-rOut*.55)}" x2="-.26" y2="${n(-rOut*.78)}" stroke="currentColor" stroke-width=".09" stroke-linecap="round" transform="rotate(${ang})"/>`;
+  }
+  addShape(`snw_${i}`,`Winter Snowflake #${i} (${arms})`,'seasonal',`<g>${sSvg}</g>`);
+ }else if(kind===2){
+  const tiers=3+(i%3), wBase=0.78+(i%4)*0.07;
+  let poly=[];
+  for(let t=0;t<tiers;t++){
+   const yTop=-0.98+(t*0.52), yBot=yTop+0.68, wT=wBase*((t+1)/tiers);
+   poly.push(`${n(wT)},${n(yBot)} ${n(wT*0.32)},${n(yBot-0.12)}`);
+  }
+  const rightSide=poly.join(' ');
+  const leftSide=poly.slice().reverse().map(pt=>{const [x,y]=pt.split(',');return `${n(-x)},${y}`}).join(' ');
+  addShape(`xtree_${i}`,`Christmas Tree #${i}`,'seasonal',`<polygon points="0,-1.05 ${rightSide} ${leftSide}"/>`);
+ }else{
+  const curve=0.28+(i%6)*0.11;
+  const vein=`<line x1="0" y1="-0.85" x2="0" y2="0.95" stroke="currentColor" stroke-width=".07" stroke-linecap="round"/><line x1="0" y1="-0.35" x2="${n(curve*.65)}" y2="-0.55" stroke="currentColor" stroke-width=".055" stroke-linecap="round"/><line x1="0" y1="-0.35" x2="${n(-curve*.65)}" y2="-0.55" stroke="currentColor" stroke-width=".055" stroke-linecap="round"/><line x1="0" y1="0.15" x2="${n(curve*.75)}" y2="-0.08" stroke="currentColor" stroke-width=".055" stroke-linecap="round"/><line x1="0" y1="0.15" x2="${n(-curve*.75)}" y2="-0.08" stroke="currentColor" stroke-width=".055" stroke-linecap="round"/>`;
+  addShape(`aut_${i}`,`Veined Autumn Leaf #${i}`,'seasonal',`<g><path d="M0-1 C${n(curve)} -0.45 ${n(curve*1.15)} 0.45 0 1 C${n(-curve*1.15)} 0.45 ${n(-curve)} -0.45 0-1 Z"/>${vein}</g>`);
+ }
+}
+
+// 100 Animal Heads
+for(let i=1;i<=100;i++){
+ const type=i%4;
+ if(type===1){
+  const sp=0.52+(i%5)*0.08;
+  addShape(`deer_${i}`,`Deer Head #${i}`,'animals',`<path d="M0-0.12C.3-0.12 .45 .16 .38 .58C.32 .88 .12 1 0 1C-.12 1-.32 .88-.38 .58C-.45 .16-.3-0.12 0-0.12ZM-.2-0.1L${n(-sp)} -0.78M${n(-sp*.65)} -0.42L${n(-sp*1.05)} -0.35M.2-0.1L${n(sp)} -0.78M${n(sp*.65)} -0.42L${n(sp*1.05)} -0.35" fill="none" stroke="currentColor" stroke-width=".14" stroke-linecap="round" stroke-linejoin="round"/><path d="M0-0.12C.3-0.12 .45 .16 .38 .58C.32 .88 .12 1 0 1C-.12 1-.32 .88-.38 .58C-.45 .16-.3-0.12 0-0.12Z"/>`);
+ }else if(type===2){
+  const earW=0.72+(i%4)*0.07;
+  addShape(`tiger_${i}`,`Tiger Head #${i}`,'animals',`<polygon points="0,-0.92 ${n(earW*.55)},-0.55 ${n(earW)},-0.78 ${n(earW*.85)},-0.15 ${n(earW*.95)},0.32 ${n(earW*.58)},0.85 0,1.02 ${n(-earW*.58)},0.85 ${n(-earW*.95)},0.32 ${n(-earW*.85)},-0.15 ${n(-earW)},-0.78 ${n(-earW*.55)},-0.55"/>`);
+ }else if(type===3){
+  addShape(`fox_${i}`,`Fox Head #${i}`,'animals',`<polygon points="0,-0.25 0.68,-0.95 0.85,-0.05 0,1.02 -0.85,-0.05 -0.68,-0.95"/>`);
+ }else{
+  const rHead=0.76+(i%4)*0.05;
+  addShape(`bear_${i}`,`Bear Head #${i}`,'animals',`<circle cx="${n(-rHead*.72)}" cy="${n(-rHead*.72)}" r="${n(rHead*.34)}"/><circle cx="${n(rHead*.72)}" cy="${n(-rHead*.72)}" r="${n(rHead*.34)}"/><circle cx="0" cy="0.08" r="${n(rHead)}"/>`);
+ }
+}
+
+// 140 Organic Blobs
+for(let i=1;i<=140;i++){
+ const lobes=3+(i%7), amp=0.13+(i%6)*0.045, phase=i*0.65, steps=24;
+ let d='';
+ for(let s=0;s<=steps;s++){const a=(s/steps)*Math.PI*2, r=0.82+Math.sin(a*lobes+phase)*amp+Math.cos(a*(lobes-1)-phase)*amp*0.45;d+=(s===0?`M${n(Math.cos(a)*r)} ${n(Math.sin(a)*r)}`:` L${n(Math.cos(a)*r)} ${n(Math.sin(a)*r)}`)};
+ addShape(`ab_${i}`,`Organic Blob #${i}`,'organic',`<path d="${d}Z"/>`);
+}
+
+// 160 Geo & Stars
+for(let i=1;i<=160;i++){
+ const sides=3+(i%14), ratio=0.35+(i%8)*0.07, isStar=i%2===0;
+ addShape(`geo_${i}`,`${isStar?'Star':'Poly'} #${i} (${sides})`,'geo',`<polygon points="${isStar?pts(sides,1.08,ratio):pts(sides,1.04)}"/>`);
+}
+
+// 120 Mandala
+for(let i=1;i<=120;i++){
+ const ptsCount=6+(i%7)*2, rOut=1.05, rMid=0.65-(i%4)*0.06, rIn=0.32;
+ addShape(`man_${i}`,`Mandala Rosette #${i}`,'mandala',
+  `<g><polygon points="${pts(ptsCount,rOut,rMid)}"/><polygon points="${pts(ptsCount,rMid*0.95,rIn,180/ptsCount)}" fill-opacity=".65"/></g>`);
+}
+
+// ==========================================
+// CUSTOM UPLOAD & COMPLETELY BLANK PAGE (+ LAYER ADDS)
+// ==========================================
+let blankAddedItems=[]; // Starts completely empty []!
+
+$('#motifUpload').onchange=e=>{
+ const file=e.target.files[0]; if(!file) return;
+ const cleanName=file.name.replace(/\.[^/.]+$/,'').slice(0,22);
+ const id='custom_'+Date.now();
+ const finishUpload=(innerSvg,isRaster)=>{
+  const item={id,name:`Custom: ${cleanName}`,cat:'custom',svg:innerSvg,isRaster};
+  SHAPES.unshift(item);
+  CUSTOM_MOTIFS.push(item);
+  renderCustomUploadChips();
+  $('#shapeCat').value='custom';
+  refreshShapeDropdown(id);
+  selectActiveShape(id);
+  msg(`Uploaded "${cleanName}" — click "+ Layer" to add to canvas`);
+ };
+
+ if(file.type==='image/svg+xml'||file.name.toLowerCase().endsWith('.svg')){
+  const reader=new FileReader();
+  reader.onload=ev=>{
+   const doc=new DOMParser().parseFromString(ev.target.result,'image/svg+xml');
+   const svgEl=doc.querySelector('svg');
+   if(!svgEl){msg('Invalid SVG file');return;}
+   const vb=(svgEl.getAttribute('viewBox')||'0 0 100 100').trim().split(/[\s,]+/).map(Number);
+   const [vx,vy,vw,vh]=vb.length===4&&vb[2]>0&&vb[3]>0?vb:[0,0,100,100];
+   const sc=1.85/Math.max(vw,vh);
+   const cx=vx+vw/2, cy=vy+vh/2;
+   svgEl.querySelectorAll('script').forEach(s=>s.remove());
+   finishUpload(`<g transform="scale(${n(sc)}) translate(${n(-cx)} ${n(-cy)})">${svgEl.innerHTML}</g>`,false);
+  };
+  reader.readAsText(file);
+ }else{
+  const reader=new FileReader();
+  reader.onload=ev=>{
+   finishUpload(`<image href="${ev.target.result}" x="-0.95" y="-0.95" width="1.9" height="1.9" preserveAspectRatio="xMidYMid meet"/>`,true);
+  };
+  reader.readAsDataURL(file);
+ }
+ e.target.value='';
+};
+
+function renderCustomUploadChips(){
+ const box=$('#customUploads');
+ if(!CUSTOM_MOTIFS.length){box.innerHTML='';return;}
+ const cur=$('#shape').value;
+ box.innerHTML=CUSTOM_MOTIFS.map(m=>`<div class="up-chip ${m.id===cur?'active':''}" data-pick="${m.id}"><svg viewBox="-1.1 -1.1 2.2 2.2" fill="currentColor">${m.svg}</svg><span>${m.name.replace('Custom: ','')}</span></div>`).join('');
+}
+$('#customUploads').onclick=e=>{const c=e.target.closest('[data-pick]');if(c)selectActiveShape(c.dataset.pick)};
+
+// ==========================================
+// 2. VARIANTS & SLIDERS
+// ==========================================
+const VARIANTS={
+ blank_studio:[{v:'empty_canvas',l:'Empty Blank Page (Add Shapes via + Layer)'}],
+ ajrak:[{v:'rosette_grid',l:'Ajrak Rosette & Star Grid'},{v:'paisley_ajrak',l:'Ajrak Paisley & Medallion'},{v:'ajrak_border',l:'Ajrak Heritage Border'}],
+ islamic:[{v:'star8',l:'8-Point Star Rosette'},{v:'jaal',l:'Mughal Trellis Jaal'},{v:'zellige',l:'Moroccan Zellige Diamond'}],
+ damask:[{v:'classic',l:'Classic Ogee Damask'},{v:'medallion',l:'Royal Botanical Medallion'}],
+ paisley:[{v:'boteh',l:'Traditional Boteh Drop'},{v:'vine',l:'Swirling Paisley Vine'}],
+ mandala:[{v:'precision',l:'Precision Geometric Mandala'},{v:'lotus_ring',l:'Clean Lotus Ring Mandala'},{v:'kaleido',l:'Kaleidoscope Tile Grid'}],
+ ikat:[
+  {v:'woven_motif',l:'Woven Motif Ikat (Refined)'},
+  {v:'diamond_ikat',l:'Diamond Feathered Ikat'},
+  {v:'classic_ikat',l:'Classic Loom Ikat'},
+  {v:'chevron_ikat',l:'Chevron Wave Ikat'},
+  {v:'teardrop_ikat',l:'Teardrop Ogee Ikat'},
+  {v:'lozenge_ikat',l:'Lozenge Medallion Ikat'}
+ ],
+ batik:[
+  {v:'wax_floral',l:'Javanese Wax Floral & Crackle'},
+  {v:'parang_diagonal',l:'Parang Diagonal Wave Batik'},
+  {v:'kawung_lotus',l:'Kawung 4-Petal Royal Batik'},
+  {v:'mega_mendung',l:'Mega Mendung Cloud Batik'},
+  {v:'crackle_geo',l:'Artisan Wax Crackle & Motif'},
+  {v:'custom_batik',l:'Active Motif Wax Resist Batik'}
+ ],
+ tiedye:[
+  {v:'shibori_bullseye',l:'Shibori Bullseye Rings'},
+  {v:'spiral_vortex',l:'Spiral Rainbow Tie-Dye'},
+  {v:'accordion_pleat',l:'Accordion Stripe Fold'},
+  {v:'crumple_clouds',l:'Crumple Watercolor Clouds'},
+  {v:'starburst_tie',l:'Radial Starburst Tie-Dye'},
+  {v:'grid_itajime',l:'Itajime Folded Square Dye'}
+ ],
+ argyle:[{v:'argyle_sparkle',l:'Argyle Diamond + Sparkle Star'},{v:'argyle_clean',l:'Clean Argyle Crossweave'}],
+ gingham:[{v:'gingham',l:'Classic Gingham Check'},{v:'plaid',l:'Tartan / Plaid Crossweave'},{v:'windowpane',l:'Windowpane Check'}],
+ patchwork:[{v:'quilt',l:'Geometric Quilt Squares'}],
+ tribal:[{v:'aztec',l:'Aztec Step Fret'},{v:'mudcloth',l:'Tribal Arrows & Diamonds'}],
+ floral:[{v:'scallop_bloom',l:'Scalloped Medallion Bloom'},{v:'blockprint',l:'Hand-Carved Block Print'},{v:'vine_garden',l:'Botanical Vine & Leaves'},{v:'ditsy',l:'Ditsy Micro-Floral'}],
+ tropical:[{v:'palms',l:'Monstera & Palm Canopy'},{v:'jungle',l:'Alternating Tropical Fronds'}],
+ winter:[{v:'snow_fall',l:'Winter Snowfall & Flakes'},{v:'xmas_forest',l:'Christmas Tree & Frost'},{v:'autumn_leaf',l:'Autumn Veined Leaf & Harvest'}],
+ abstract:[{v:'memphis',l:'Modern Abstract & Blobs'},{v:'terrazzo',l:'Organic Terrazzo Stones'}],
+ ombre:[{v:'linear',l:'Smooth Opacity Ombre'},{v:'halftone',l:'Halftone Scale Fade'}],
+ sunburst:[{v:'pure_rays',l:'Pure Radial Sunburst'},{v:'split_rays',l:'Alternating Tapered Rays'},{v:'medallion_rays',l:'Sunburst + Active Center Layer'}],
+ swirl:[{v:'ribbon_twist',l:'Smooth Ribbon Swirl'},{v:'smooth_spiral',l:'Optical Spiral Arms'},{v:'concentric_swirl',l:'Concentric Swirl Rings'}],
+ grid:[{v:'polka',l:'Active Shape Grid'},{v:'microdot',l:'Micro-Dot Pinpoint'},{v:'rings',l:'Outlined Ring Grid'}],
+ scatter:[{v:'clean',l:'Balanced Organic Scatter'},{v:'confetti',l:'Multi-Scale Confetti'}],
+ chevron:[{v:'chevron',l:'Classic Chevron'},{v:'stripes',l:'Multi-Color Stripes'}],
+ waves:[{v:'uniform_wave',l:'Smooth Uniform Waves'},{v:'scallop',l:'Moroccan Scallop Tiles'},{v:'ribbon_wave',l:'Parallel Wave Ribbons'}],
+ mosaic:[{v:'split',l:'Diagonal Split Mosaic'}],
+ valentine:[{v:'hearts',l:'Floating Romantic Hearts'},{v:'roses',l:'Rose & Heart Bouquet'},{v:'gridlove',l:'Romantic Pattern Grid'}],
+ badge:[{v:'scallop',l:'Scalloped Seal Badge'},{v:'starburst',l:'Starburst Emblem'},{v:'shield',l:'Hexagon Crest'}],
+ border:[{v:'ornate',l:'Corner & Edge Motif Frame'},{v:'geometric',l:'Double-Line Safe Frame'}],
+ swatch:[{v:'brand',l:'Palette + Seamless Specimen'},{v:'minimal',l:'Hex Code Swatch Cards'}]
+};
+
+const SL=[
+ ['cell','Cell / Repeat Scale',24,320,95,1],
+ ['gapX','Horizontal Gap (X)',0,120,0,1],
+ ['gapY','Vertical Gap (Y)',0,120,0,1],
+ ['size','Element Size %',15,140,74,1],
+ ['curve','Side Curve / Roundness %',0,100,25,1],
+ ['margin','Side Protect / Edge Margin %',0,25,0,1],
+ ['rot','Rotation / Angle',0,360,0,1],
+ ['rotR','Rotation Random %',0,100,0,1],
+ ['sizeR','Size Random %',0,100,0,1],
+ ['sw','Stroke / Outline Width',1,16,2.5,.5]
+];
+$('#sliders').innerHTML=SL.map(s=>`<label for="${s[0]}">${s[1]}<span id="v_${s[0]}">${s[4]}</span></label><input type="range" id="${s[0]}" min="${s[2]}" max="${s[3]}" value="${s[4]}" step="${s[5]}">`).join('');
+
+const COLN=['Back','A','B','C','D'];
+$('#cols').innerHTML=COLN.map((c,i)=>`<div><input type="color" id="c${i}" aria-label="${c} color" value="#ffffff">${c}</div>`).join('');
+
+// ==========================================
+// 3. LAYER STACK, MULTI-SELECT & MARQUEE DRAG
+// ==========================================
+let shapeLayers=[{id:'L1',shape:'star8',enabled:true,colIdx:1,scale:1}];
+let manualEdits=new Map(); // uid -> {dx, dy, deleted}
+let selectedUids=new Set(); // Supports single or multiple selected elements!
+let dragState=null;
+
+function updateSelBadge(){
+ $('#selCountBadge').textContent=selectedUids.size;
+}
+
+function resetManualEdits(){
+ manualEdits.clear();
+ blankAddedItems=[];
+ selectedUids.clear();
+ updateSelBadge();
+ render();
+ msg('Manual edits & added items cleared');
+}
+
+function setManualMode(on){
+ $('#manualMode').checked=on;
+ $('#manualTopBtn').classList.toggle('active',on);
+ $('#manualTopBtn').textContent=`Manual Edit: ${on?'ON':'OFF'}`;
+ $('#stage').classList.toggle('manual-on',on);
+ $('#manualBtns').style.display=on?'block':'none';
+ $('#resetManualTopBtn').style.display=on?'inline-flex':'none';
+ if(!on){selectedUids.clear();updateSelBadge();}
+ render();
+}
+
+$('#manualTopBtn').onclick=()=>setManualMode(!$('#manualMode').checked);
+$('#manualMode').onchange=e=>setManualMode(e.target.checked);
+$('#resetManualBtn').onclick=resetManualEdits;
+$('#resetManualTopBtn').onclick=resetManualEdits;
+
+$('#clearSelBtn').onclick=()=>{
+ selectedUids.clear();
+ updateSelBadge();
+ render();
+ msg('Selection cleared');
+};
+
+function deleteSelectedElements(){
+ if(!selectedUids.size){msg('Drag a box across elements or click one first');return;}
+ const count=selectedUids.size;
+ selectedUids.forEach(uid=>{
+  if(uid.startsWith('blk_add_')){
+   blankAddedItems=blankAddedItems.filter(it=>it.id!==uid);
+  }else{
+   const prev=manualEdits.get(uid)||{dx:0,dy:0,deleted:false};
+   manualEdits.set(uid,{...prev,deleted:true});
+  }
+ });
+ selectedUids.clear();
+ updateSelBadge();
+ render();
+ msg(`${count} selected item(s) deleted`);
+}
+
+$('#delSelectedEl').onclick=deleteSelectedElements;
+
+window.addEventListener('keydown',e=>{
+ if(!$('#manualMode').checked) return;
+ if(document.activeElement&&['INPUT','SELECT'].includes(document.activeElement.tagName)) return;
+ if(e.key==='Delete'||e.key==='Backspace'){
+  if(selectedUids.size>0){
+   e.preventDefault();
+   deleteSelectedElements();
+  }
+ }else if(selectedUids.size>0&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+  e.preventDefault();
+  const step=e.shiftKey?15:4;
+  const dx=(e.key==='ArrowRight'?step:(e.key==='ArrowLeft'?-step:0));
+  const dy=(e.key==='ArrowDown'?step:(e.key==='ArrowUp'?-step:0));
+  selectedUids.forEach(uid=>{
+   if(uid.startsWith('blk_add_')){
+    const it=blankAddedItems.find(x=>x.id===uid);
+    if(it){it.x+=dx;it.y+=dy;}
+   }else{
+    const prev=manualEdits.get(uid)||{dx:0,dy:0,deleted:false};
+    manualEdits.set(uid,{...prev,dx:prev.dx+dx,dy:prev.dy+dy});
+   }
+  });
+  render();
+ }
+});
+
+function getActiveLayerShapes(){
+ const enabled=shapeLayers.filter(l=>l.enabled);
+ return enabled.length?enabled:[{id:'FALLBACK',shape:$('#shape').value,enabled:true,colIdx:1,scale:1}];
+}
+
+function renderLayersUI(){
+ const box=$('#layerList');
+ box.innerHTML=shapeLayers.map((l,idx)=>{
+  const shObj=SHAPES.find(s=>s.id===l.shape)||SHAPES[0];
+  return `<div class="layer-item ${l.enabled?'':'off'}">
+   <div class="layer-left">
+    <input type="checkbox" ${l.enabled?'checked':''} data-toggle="${idx}" title="Show/Hide">
+    <div class="layer-mini" style="color:${$('#c'+l.colIdx)?.value||'#0f766e'}"><svg viewBox="-1.2 -1.2 2.4 2.4" fill="currentColor">${shObj.svg}</svg></div>
+    <span class="layer-name">${shObj.name}</span>
+   </div>
+   <div style="display:flex;gap:4px">
+    <button type="button" class="mini-btn" data-swap="${idx}" title="Replace with current selected shape">Swap</button>
+    <button type="button" class="mini-btn" data-del="${idx}" title="Remove layer">&times;</button>
+   </div>
+  </div>`;
+ }).join('');
+}
+
+// Clicking "+ Layer" adds the selected shape onto the canvas!
+// On Blank Page, it starts completely empty and adds your shape wherever you click "+ Layer".
+$('#addLayer').onclick=()=>{
+ const p=state();
+ const shId=$('#shape').value;
+ const colIdx=(shapeLayers.length%4)+1;
+ if(p.mode==='blank_studio'){
+  const idx=blankAddedItems.length+1;
+  // Place neatly in a clean step so multiple "+ Layer" clicks appear clearly on the blank canvas
+  const stepX=140, stepY=140;
+  const cols=Math.max(1,Math.floor((p.W-200)/stepX));
+  const gx=120+((idx-1)%cols)*stepX;
+  const gy=120+(Math.floor((idx-1)/cols)*stepY)%Math.max(120,p.H-200);
+  const newId='blk_add_'+idx+'_'+Date.now();
+  const baseR=Math.max(24,p.cell*0.42*(p.size/74));
+  blankAddedItems.push({
+   id:newId,
+   shape:shId,
+   x:gx,
+   y:gy,
+   r:baseR,
+   rot:p.rot,
+   colIdx
+  });
+  setManualMode(true);
+  selectedUids=new Set([newId]);
+  updateSelBadge();
+  render();
+  msg(`Added "${getShapeObj(shId).name}" to Blank Page`);
+  return;
+ }
+ shapeLayers.push({id:'L'+Date.now(),shape:shId,enabled:true,colIdx,scale:0.75});
+ renderLayersUI(); render();
+};
+
+$('#layerList').onclick=e=>{
+ const t=e.target;
+ if(t.dataset.toggle!==undefined){shapeLayers[+t.dataset.toggle].enabled=t.checked;renderLayersUI();render();}
+ else if(t.dataset.swap!==undefined){shapeLayers[+t.dataset.swap].shape=$('#shape').value;renderLayersUI();render();}
+ else if(t.dataset.del!==undefined){const i=+t.dataset.del;if(shapeLayers.length>1){shapeLayers.splice(i,1);renderLayersUI();render();}}
+};
+
+let filteredShapes=[...SHAPES];
+function refreshShapeDropdown(keepId){
+ const cat=$('#shapeCat').value;
+ const q=$('#shapeSearch').value.trim().toLowerCase();
+ filteredShapes=SHAPES.filter(s=>(cat==='all'||s.cat===cat)&&(!q||s.name.toLowerCase().includes(q)||s.id.toLowerCase().includes(q)));
+ if(!filteredShapes.length) filteredShapes=[SHAPES[0]];
+ $('#shape').innerHTML=filteredShapes.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
+ if(keepId&&filteredShapes.some(s=>s.id===keepId)) $('#shape').value=keepId;
+ updateShapePreview();
+}
+
+function updateShapePreview(){
+ const curId=$('#shape').value;
+ const shObj=SHAPES.find(s=>s.id===curId)||SHAPES[0];
+ const globalIdx=SHAPES.findIndex(s=>s.id===shObj.id);
+ $('#shapeThumb').innerHTML=`<svg viewBox="-1.25 -1.25 2.5 2.5" fill="${$('#c1')?.value||'#0f766e'}" stroke="${$('#c1')?.value||'#0f766e'}" stroke-width="${n(shObj.svg.includes('stroke=')||shObj.isRaster?0:0.06)}" stroke-linejoin="round">${shObj.svg}</svg>`;
+ $('#shapeInfo').textContent=`${shObj.cat.toUpperCase()} · #${globalIdx+1} of ${SHAPES.length}`;
+ const gallerySlice=filteredShapes.slice(0,64);
+ $('#gridGallery').innerHTML=gallerySlice.map(s=>`<button type="button" class="g-item ${s.id===curId?'selected':''}" data-pick="${s.id}" title="${s.name}" style="color:${$('#c1')?.value||'#0f766e'}"><svg viewBox="-1.25 -1.25 2.5 2.5" fill="currentColor">${s.svg}</svg></button>`).join('');
+ renderCustomUploadChips();
+}
+
+function selectActiveShape(id){
+ $('#shape').value=id;
+ if(shapeLayers.length>0) shapeLayers[0].shape=id;
+ updateShapePreview(); renderLayersUI(); render();
+}
+
+$('#gridGallery').onclick=e=>{const b=e.target.closest('[data-pick]');if(b)selectActiveShape(b.dataset.pick)};
+$('#shapeCat').onchange=()=>{refreshShapeDropdown();selectActiveShape($('#shape').value)};
+$('#shapeSearch').oninput=()=>{refreshShapeDropdown();selectActiveShape($('#shape').value)};
+$('#shape').onchange=()=>selectActiveShape($('#shape').value);
+$('#prevShape').onclick=()=>{const sel=$('#shape');sel.selectedIndex=(sel.selectedIndex-1+sel.options.length)%sel.options.length;selectActiveShape(sel.value)};
+$('#nextShape').onclick=()=>{const sel=$('#shape');sel.selectedIndex=(sel.selectedIndex+1)%sel.options.length;selectActiveShape(sel.value)};
+$('#randShape').onclick=()=>{const sel=$('#shape');sel.selectedIndex=Math.floor(Math.random()*sel.options.length);selectActiveShape(sel.value)};
+
+// ==========================================
+// 4. VECTOR ENGINE (100% SEAMLESS & REFINED TEXTILES)
+// ==========================================
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const col=(p,R,i,r=0,c=0)=>{
+ const pal=p.cols.slice(1);
+ if(p.order==='seq') return pal[i%pal.length];
+ if(p.order==='alt') return pal[(r+c)%pal.length];
+ return pal[Math.floor(R()*pal.length)];
+};
+
+function getShapeObj(id){return SHAPES.find(s=>s.id===id)||SHAPES[0]}
+
+let elCounter=0;
+function putRaw(x,y,r,rot,fill,p,shapeId=p.shape,extraOp=1,explicitUid=null,isSelected=false){
+ const uid=explicitUid||('el_'+(++elCounter));
+ const ov=manualEdits.get(uid);
+ if(ov&&ov.deleted) return '';
+ const fx=x+(ov?ov.dx:0), fy=y+(ov?ov.dy:0);
+ const shObj=getShapeObj(shapeId);
+ const curveRatio=p.curve/100;
+ const swVal=p.outline?Math.max(0.4,p.sw/Math.max(0.2,r)):(curveRatio*0.26);
+ const strokeAttr=(p.outline&&!shObj.isRaster)
+  ?`fill="none" stroke="${fill}" stroke-width="${n(swVal)}" stroke-linejoin="round" stroke-linecap="round"`
+  :`fill="${fill}" ${curveRatio>0.04&&!shObj.isRaster?`stroke="${fill}" stroke-width="${n(swVal)}" stroke-linejoin="round"`:''}`;
+ const opAttr=extraOp<0.99?` opacity="${n(extraOp)}"`:'';
+ const sel=(isSelected||(p.manualMode&&selectedUids.has(uid)));
+ const selCls=sel?' selected-el':'';
+ const cls=p.manualMode?` class="editable-el${selCls}" data-uid="${uid}"`:'';
+ return `<g${cls} transform="translate(${n(fx)} ${n(fy)}) rotate(${n(rot)}) scale(${n(r)})" color="${fill}" ${strokeAttr}${opAttr}>${shObj.svg}</g>`;
+}
+
+function put(x,y,r,rot,fill,p,shapeId=p.shape,extraOp=1,explicitUid=null,isSelected=false){
+ if(!p.seamless) return putRaw(x,y,r,rot,fill,p,shapeId,extraOp,explicitUid,isSelected);
+ const wx=((x%p.W)+p.W)%p.W, wy=((y%p.H)+p.H)%p.H;
+ const pad=Math.max(54,r*1.7+20);
+ const xs=[wx], ys=[wy];
+ if(wx<pad) xs.push(wx+p.W);
+ if(wx>p.W-pad) xs.push(wx-p.W);
+ if(wy<pad) ys.push(wy+p.H);
+ if(wy>p.H-pad) ys.push(wy-p.H);
+ let out='';
+ const ux=[...new Set(xs.map(v=>n(v)))], uy=[...new Set(ys.map(v=>n(v)))];
+ for(const xx of ux) for(const yy of uy) out+=putRaw(xx,yy,r,rot,fill,p,shapeId,extraOp,explicitUid,isSelected);
+ return out;
+}
+
+function renderActiveLayersAt(x,y,baseR,baseRot,p,R,idx){
+ const layers=getActiveLayerShapes();
+ let out='';
+ layers.forEach((lyr,lIdx)=>{
+  if(lIdx>0&&!p.inbuilt) return;
+  const fill=lIdx===0?col(p,R,idx):p.cols[lyr.colIdx]||col(p,R,idx+lIdx);
+  const r=Math.max(1.5,baseR*lyr.scale);
+  const rot=baseRot+(lIdx%2?15:0);
+  out+=put(x,y,r,rot,fill,p,lyr.shape);
+ });
+ return out;
+}
+
+const G={
+ // COMPLETELY BLANK PAGE — starts empty, shows items added via "+ Layer"
+ blank_studio(p){
+  if(!blankAddedItems.length) return '';
+  let o='';
+  blankAddedItems.forEach((it,i)=>{
+   const fill=p.cols[it.colIdx]||p.cols[1+(i%4)];
+   const scR=it.r*(p.size/74);
+   o+=put(it.x,it.y,scR,it.rot+p.rot,fill,p,it.shape,1,it.id,selectedUids.has(it.id));
+  });
+  return o;
+ },
+
+ ikat(p,R){
+  let o='',i=0;
+  const cols=Math.max(3,Math.round(p.W/(p.cell+p.gapX))), rows=Math.max(3,Math.round(p.H/(p.cell+p.gapY)));
+  const sw=p.W/cols, sh=p.H/rows, s=Math.min(sw,sh);
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+   let x=c*sw+sw/2+(p.offset&&(r&1)?sw/2:0); if(x>=p.W) x-=p.W;
+   const y=r*sh+sh/2, cl1=col(p,R,i++,r,c), cl2=p.cols[1+((r+c+2)%4)];
+   if(p.variant==='woven_motif'){
+    if(p.inbuilt){
+     o+=`<line x1="${n(c*sw)}" y1="${n(y)}" x2="${n((c+1)*sw)}" y2="${n(y)}" stroke="${cl2}" stroke-width="1.2" stroke-dasharray="5 4" stroke-opacity=".45"/>`;
     }
-
-    // Palette Generator
-    function generatePalette() {
-        const randomHex = () => '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
-        document.getElementById('col1').value = randomHex();
-        document.getElementById('col2').value = randomHex();
-        document.getElementById('col3').value = randomHex();
-        render();
+    const rad=s*0.36*(p.size/74);
+    o+=put(x,y,rad,p.rot,cl1,p,p.shape,0.95);
+    if(p.inbuilt) o+=put(x,y,rad*0.42,p.rot+45,cl2,p,'diamond',0.85);
+   }else{
+    const slices=7;
+    for(let k=-slices;k<=slices;k++){
+     let frac=1-Math.abs(k)/slices;
+     if(p.variant==='teardrop_ikat') frac=Math.pow(Math.max(0,1-Math.abs(k)/slices),0.65);
+     const barW=sw*0.72*Math.max(0.18,frac)*(p.size/74), barH=sh/(slices*2.3), jit=p.uniformGap?0:(R()-.5)*sw*0.06;
+     o+=`<rect x="${n(x-barW/2+jit)}" y="${n(y+k*barH-barH/2)}" width="${n(Math.max(3,barW))}" height="${n(barH*.82)}" rx="${n(p.curve/22)}" fill="${Math.abs(k)<3?cl2:cl1}"/>`;
     }
+   }
+  }
+  return o;
+ },
 
-    // Scale Canvas
-    function scaleCanvas() {
-        const val = document.getElementById('zoom').value;
-        const width = 500 * val;
-        const height = 500 * val;
-        const canvas = document.getElementById('canvas');
-        canvas.style.width = width + 'px';
-        canvas.style.height = height + 'px';
+ batik(p,R){
+  let o='',i=0;
+  const cols=Math.max(2,Math.round(p.W/(p.cell+p.gapX))), rows=Math.max(2,Math.round(p.H/(p.cell+p.gapY)));
+  const sw=p.W/cols, sh=p.H/rows, s=Math.min(sw,sh);
+  if(p.variant==='parang_diagonal'){
+   const step=Math.max(24,p.cell*0.7+p.gapY);
+   for(let d=-p.H;d<p.W+p.H;d+=step){
+    const cl=col(p,R,i++);
+    o+=`<path d="M${n(d)} 0 Q${n(d+step*.35)} ${n(p.H*.25)} ${n(d+step*.7)} ${n(p.H*.5)} T${n(d+step*1.4)} ${n(p.H)}" fill="none" stroke="${cl}" stroke-width="${n(step*0.32*(p.size/75))}" stroke-linecap="round"/>`;
+   }
+  }else if(p.variant==='kawung_lotus'){
+   for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+    const cx=c*sw+sw/2, cy=r*sh+sh/2, rad=s*0.44*(p.size/75), cl=col(p,R,i++,r,c);
+    for(let k=0;k<4;k++){
+     const ang=(k*90+45+p.rot)*Math.PI/180;
+     o+=put(cx+Math.cos(ang)*rad*.45,cy+Math.sin(ang)*rad*.45,rad*.45,k*90+45+p.rot,cl,p,'aut_3');
     }
+    if(p.inbuilt) o+=put(cx,cy,rad*.16,0,p.cols[4],p,'diamond');
+   }
+  }else if(p.variant==='mega_mendung'){
+   for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+    const cx=c*sw+sw/2+(r&1?sw/2:0), cy=r*sh+sh/2, rad=s*0.46*(p.size/75);
+    for(let ring=3;ring>=1;ring--) o+=put(cx,cy,rad*(ring/3),p.rot,p.cols[1+((ring+r)%4)],p,`ab_${(ring*3)%40+1}`);
+   }
+  }else{
+   for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+    let x=c*sw+sw/2+(p.offset&&(r&1)?sw/2:0); if(x>=p.W) x-=p.W;
+    const y=r*sh+sh/2, rr=s*0.42*(p.size/75);
+    const shId=p.variant==='custom_batik'?p.shape:(p.variant==='crackle_geo'?'star8':'fl_12');
+    o+=put(x,y,rr,p.rot,col(p,R,i++,r,c),p,shId);
+   }
+  }
+  if(p.inbuilt){
+   const veins=Math.max(12,Math.round(p.W*p.H/(p.cell*p.cell)*0.65));
+   for(let k=0;k<veins;k++){
+    let x=R()*p.W, y=R()*p.H, d=`M${n(x)} ${n(y)}`;
+    for(let st=0;st<4;st++){x+=(R()-.5)*p.cell*0.9;y+=(R()-.5)*p.cell*0.9;d+=` L${n(x)} ${n(y)}`}
+    o+=`<path d="${d}" fill="none" stroke="${p.cols[4]}" stroke-width="${n(Math.max(0.8,p.sw*.42))}" stroke-opacity=".42"/>`;
+   }
+  }
+  return o;
+ },
 
-    // Blank Mode Layer Toggle
-    document.getElementById('engine-select').addEventListener('change', function() {
-        const layerControls = document.getElementById('layer-controls');
-        layerControls.style.display = (this.value === 'blank') ? 'block' : 'none';
-        render();
-    });
-
-    function addLayer(input) {
-        if (input.files && input.files[0]) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = document.createElement('img');
-                img.src = e.target.result;
-                img.style.position = 'absolute';
-                img.style.cursor = 'move';
-                img.style.width = '100px';
-                img.style.top = '50px';
-                img.style.left = '50px';
-                
-                // Allow dragging
-                img.onmousedown = function(e) {
-                    let shiftX = e.clientX - img.getBoundingClientRect().left;
-                    let shiftY = e.clientY - img.getBoundingClientRect().top;
-                    document.onmousemove = function(e) {
-                        img.style.left = e.pageX - shiftX + 'px';
-                        img.style.top = e.pageY - shiftY + 'px';
-                    };
-                    document.onmouseup = function() { document.onmousemove = null; };
-                };
-                
-                document.getElementById('canvas').appendChild(img);
-            }
-            reader.readAsDataURL(input.files[0]);
-        }
+ tiedye(p,R){
+  let o='';
+  if(p.variant==='shibori_bullseye'||p.variant==='grid_itajime'){
+   const cols=Math.max(2,Math.round(p.W/(p.cell*1.6+p.gapX))), rows=Math.max(2,Math.round(p.H/(p.cell*1.6+p.gapY)));
+   const sw=p.W/cols, sh=p.H/rows, maxR=Math.min(sw,sh)*0.46;
+   for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+    const cx=c*sw+sw/2, cy=r*sh+sh/2;
+    for(let k=5;k>=1;k--){
+     const rad=maxR*(k/5)*(p.size/75), cl=p.cols[1+((k+r+c)%4)];
+     if(p.variant==='grid_itajime') o+=`<rect x="${n(cx-rad)}" y="${n(cy-rad)}" width="${n(rad*2)}" height="${n(rad*2)}" rx="${n(p.curve/4)}" fill="none" stroke="${cl}" stroke-width="${n(maxR*0.14)}" stroke-opacity=".85"/>`;
+     else o+=`<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(rad)}" fill="none" stroke="${cl}" stroke-width="${n(maxR*0.13)}" stroke-opacity=".86" stroke-dasharray="${n(rad*0.65)} ${n(rad*0.12)}"/>`;
     }
+   }
+  }else if(p.variant==='accordion_pleat'){
+   const stripes=Math.max(6,Math.round(p.W/(p.cell*0.45+p.gapX))), sw=p.W/stripes;
+   for(let i=0;i<stripes;i++) o+=`<rect x="${n(i*sw)}" y="0" width="${n(sw*0.82*(p.size/75))}" height="${p.H}" fill="${p.cols[1+(i%4)]}" fill-opacity=".75"/>`;
+  }else if(p.variant==='starburst_tie') o+=G.sunburst({...p,variant:'split_rays'},R);
+  else if(p.variant==='spiral_vortex') o+=G.swirl({...p,variant:'ribbon_twist'},R);
+  else{
+   const count=Math.max(16,Math.round(p.W*p.H/(p.cell*p.cell)*0.85));
+   for(let k=0;k<count;k++) o+=put(R()*p.W,R()*p.H,p.cell*(0.55+R()*0.75)*(p.size/75),R()*360,p.cols[1+(k%4)],p,`ab_${(k%50)+1}`,0.44);
+  }
+  return o;
+ },
 
-    function clearLayers() {
-        document.getElementById('canvas').innerHTML = '';
+ ajrak(p,R){
+  let o='';
+  const cols=Math.max(2,Math.round(p.W/(p.cell+p.gapX))), rows=Math.max(2,Math.round(p.H/(p.cell+p.gapY)));
+  const sw=p.W/cols, sh=p.H/rows, s=Math.min(sw,sh), [bg,indigo,madder,cream]=p.cols;
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+   const x=c*sw+sw/2, y=r*sh+sh/2, rad=s*0.42*(p.size/75);
+   const mainC=(r+c)%2===0?indigo:madder, subC=(r+c)%2===0?madder:indigo;
+   o+=`<rect x="${n(c*sw)}" y="${n(r*sh)}" width="${n(sw)}" height="${n(sh)}" fill="${bg}" stroke="${mainC}" stroke-width="${n(p.sw*.5)}"/>`;
+   if(p.inbuilt) o+=`<circle cx="${n(x)}" cy="${n(y)}" r="${n(rad*1.04)}" fill="none" stroke="${subC}" stroke-width="2" stroke-dasharray="4 5"/>`;
+   const motifId=p.variant==='paisley_ajrak'?'paisley1':(p.shape||'star8');
+   o+=put(x,y,rad*0.85,p.rot,mainC,p,motifId);
+   if(p.inbuilt) o+=put(x,y,rad*0.36,p.rot+45,cream,p,'fl_4');
+  }
+  return o;
+ },
+
+ argyle(p,R){
+  let o='',i=0;
+  const cols=Math.max(3,Math.round(p.W/(p.cell+p.gapX))), rows=Math.max(3,Math.round(p.H/(p.cell*1.3+p.gapY))), sw=p.W/cols, sh=p.H/rows;
+  for(let r=-1;r<=rows;r++) for(let c=-1;c<=cols;c++){
+   const cx=c*sw+(r&1?sw/2:0), cy=r*sh, cl=col(p,R,i++,r,c);
+   const poly=`${n(cx)},${n(cy-sh*.62)} ${n(cx+sw*.62)},${n(cy)} ${n(cx)},${n(cy+sh*.62)} ${n(cx-sw*.62)},${n(cy)}`;
+   o+=`<polygon points="${poly}" fill="${cl}" fill-opacity=".42" stroke="${p.cols[4]}" stroke-width="1" stroke-dasharray="2 3"/>`;
+   if(p.variant==='argyle_sparkle'&&p.inbuilt) o+=put(cx,cy,Math.min(sw,sh)*0.11*(p.size/75),p.rot,p.cols[4],p,'geo_2');
+  }
+  return o;
+ },
+
+ winter(p,R){
+  let o='',i=0;
+  const cols=Math.max(3,Math.round(p.W/(p.cell+p.gapX))), rows=Math.max(3,Math.round(p.H/(p.cell+p.gapY))), sw=p.W/cols, sh=p.H/rows, s=Math.min(sw,sh);
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+   let x=c*sw+sw/2+(p.offset&&(r&1)?sw/2:0); if(x>=p.W) x-=p.W;
+   const y=r*sh+sh/2, rr=s*0.42*(p.size/72), rot=p.rot+(p.uniformGap?0:(R()-.5)*3.6*p.rotR);
+   let shId=p.shape;
+   if(p.variant==='xmas_forest') shId=p.shape.startsWith('xtree')?p.shape:`xtree_${((r*5+c*9)%55)*3+2}`;
+   else if(p.variant==='autumn_leaf') shId=p.shape.startsWith('aut')?p.shape:`aut_${((r*7+c*11)%55)*3+3}`;
+   else shId=p.shape.startsWith('snw')?p.shape:`snw_${((r*3+c*7)%55)*3+1}`;
+   o+=put(x,y,rr,rot,col(p,R,i++,r,c),p,shId);
+  }
+  return o;
+ },
+
+ floral(p,R){
+  let o='',i=0,sc=p.variant==='ditsy'?0.65:1.15;
+  const cols=Math.max(2,Math.round(p.W/(p.cell*sc+p.gapX))), rows=Math.max(2,Math.round(p.H/(p.cell*sc+p.gapY))), sw=p.W/cols, sh=p.H/rows, s=Math.min(sw,sh);
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+   let x=c*sw+sw/2+(p.offset&&(r&1)?sw/2:0); if(x>=p.W) x-=p.W;
+   const y=r*sh+sh/2, rr=s*0.42*(p.size/72), rot=p.rot+(p.uniformGap?0:(R()-.5)*3.6*p.rotR);
+   if(p.variant==='scallop_bloom'&&p.inbuilt) o+=put(x,y,rr*1.12,0,p.cols[3],p,'fl_12',0.45);
+   o+=renderActiveLayersAt(x,y,rr,rot,p,R,i++);
+  }
+  return o;
+ },
+
+ sunburst(p,R){
+  const cx=p.W/2, cy=p.H/2, maxR=Math.hypot(p.W,p.H)*0.78, rays=Math.max(8,Math.round(28*(95/p.cell))), stepDeg=360/rays;
+  let o='';
+  for(let i=0;i<rays;i++){
+   const a1=(i*stepDeg+p.rot)*Math.PI/180, span=(p.variant==='split_rays'?(i%2?0.35:0.65):0.52)*(p.size/72), a2=((i+span)*stepDeg+p.rot)*Math.PI/180;
+   const x1=cx+Math.cos(a1)*maxR, y1=cy+Math.sin(a1)*maxR, x2=cx+Math.cos(a2)*maxR, y2=cy+Math.sin(a2)*maxR, cl=p.cols[1+(i%4)];
+   o+=p.outline?`<line x1="${n(cx)}" y1="${n(cy)}" x2="${n(x1)}" y2="${n(y1)}" stroke="${cl}" stroke-width="${n(p.sw)}"/>`:`<polygon points="${n(cx)},${n(cy)} ${n(x1)},${n(y1)} ${n(x2)},${n(y2)}" fill="${cl}"/>`;
+  }
+  if(p.variant==='medallion_rays'&&p.inbuilt) o+=renderActiveLayersAt(cx,cy,Math.min(p.W,p.H)*0.16*(p.size/72),p.rot,p,R,0);
+  return o;
+ },
+
+ swirl(p,R){
+  const cx=p.W/2, cy=p.H/2, maxR=Math.hypot(p.W,p.H)*0.62, arms=Math.max(4,Math.round(12*(95/p.cell))), twist=1.4+(p.curve/40);
+  let o='';
+  if(p.variant==='concentric_swirl'){
+   const rings=Math.max(5,Math.round(maxR/(p.cell*0.45+p.gapY*0.3)));
+   for(let r=rings;r>=1;r--){
+    const rad=maxR*(r/rings), cl=p.cols[1+(r%4)], rot=p.rot+r*(12+p.curve*0.25);
+    o+=`<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(rad)}" fill="none" stroke="${cl}" stroke-width="${n(Math.max(2,p.sw*1.8))}" stroke-dasharray="${n(rad*0.45)} ${n(rad*0.25)}" transform="rotate(${n(rot)} ${n(cx)} ${n(cy)})"/>`;
+   }
+   return o;
+  }
+  for(let a=0;a<arms;a++){
+   const baseAng=(a*2*Math.PI)/arms+(p.rot*Math.PI/180), nextAng=((a+0.55*(p.size/75))*2*Math.PI)/arms+(p.rot*Math.PI/180), cl=p.cols[1+(a%4)], steps=44;
+   if(p.variant==='ribbon_twist'&&!p.outline){
+    let p1=[], p2=[];
+    for(let s=0;s<=steps;s++){const t=s/steps, rad=t*maxR, ang1=baseAng+t*twist*Math.PI, ang2=nextAng+t*twist*Math.PI;p1.push(`${n(cx+Math.cos(ang1)*rad)},${n(cy+Math.sin(ang1)*rad)}`);p2.unshift(`${n(cx+Math.cos(ang2)*rad)},${n(cy+Math.sin(ang2)*rad)}`);}
+    o+=`<polygon points="${p1.concat(p2).join(' ')}" fill="${cl}"/>`;
+   }else{
+    let d='';
+    for(let s=0;s<=steps;s++){const t=s/steps, rad=t*maxR, ang=baseAng+t*twist*Math.PI;d+=(s===0?`M${n(cx+Math.cos(ang)*rad)} ${n(cy+Math.sin(ang)*rad)}`:` L${n(cx+Math.cos(ang)*rad)} ${n(cy+Math.sin(ang)*rad)}`)};
+    o+=`<path d="${d}" fill="none" stroke="${cl}" stroke-width="${n(Math.max(2,p.sw*(p.size/42)))}" stroke-linecap="round"/>`;
+   }
+  }
+  return o;
+ },
+
+ mandala(p,R){
+  let o='';
+  const drawMandala=(cx,cy,maxR)=>{
+   const rings=Math.max(3,Math.min(7,Math.round(maxR/(p.cell*0.28+p.gapY*0.2)))), folds=Math.max(6,Math.round(6+(p.size/14))*2);
+   for(let rg=rings;rg>=1;rg--){
+    const rad=maxR*(rg/rings), cl=p.cols[1+(rg%4)], ringRot=p.rot+(rg%2?180/folds:0);
+    if(p.inbuilt) o+=`<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(rad)}" fill="${p.outline?'none':cl}" fill-opacity=".12" stroke="${cl}" stroke-width="${n(p.sw*.65)}"/>`;
+    const elR=rad*(0.22+(p.curve/450))*(p.size/75);
+    for(let k=0;k<folds;k++){
+     const ang=(k*360/folds)+ringRot, aRad=ang*Math.PI/180;
+     o+=putRaw(cx+Math.cos(aRad)*rad*0.78,cy+Math.sin(aRad)*rad*0.78,elR,ang+90,cl,p,p.shape);
     }
+   }
+  };
+  if(p.variant==='kaleido'){
+   const cols=Math.max(2,Math.round(p.W/(p.cell*2.2+p.gapX))), rows=Math.max(2,Math.round(p.H/(p.cell*2.2+p.gapY))), sw=p.W/cols, sh=p.H/rows;
+   for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) drawMandala(c*sw+sw/2,r*sh+sh/2,Math.min(sw,sh)*0.45);
+  }else{
+   const maxR=Math.min(p.W,p.H)*0.45;
+   drawMandala(p.W/2,p.H/2,maxR);
+   if(p.seamless) for(const [cx,cy] of [[0,0],[p.W,0],[0,p.H],[p.W,p.H]]) drawMandala(cx,cy,maxR*0.5);
+  }
+  return o;
+ },
 
-    // Save and Load
-    function saveProject() {
-        const state = {
-            engine: document.getElementById('engine-select').value,
-            seed: document.getElementById('seed-input').value,
-            col1: document.getElementById('col1').value,
-            col2: document.getElementById('col2').value,
-            col3: document.getElementById('col3').value
-        };
-        localStorage.setItem('tastaj_save', JSON.stringify(state));
-        alert('Saved!');
-    }
+ islamic(p,R){
+  let o='';
+  const cols=Math.max(2,Math.round(p.W/(p.cell+p.gapX))), rows=Math.max(2,Math.round(p.H/(p.cell+p.gapY))), sw=p.W/cols, sh=p.H/rows, s=Math.min(sw,sh), [a,b,c,d]=p.cols.slice(1), k=p.size/72, rx=n(s*(p.curve/220));
+  const f=(cl)=>p.outline?`fill="none" stroke="${cl}" stroke-width="${p.sw}" stroke-linejoin="round"`:`fill="${cl}" stroke="${p.cols[0]}" stroke-width="${p.sw*.45}" stroke-linejoin="round"`;
+  for(let r=0;r<rows;r++) for(let q=0;q<cols;q++){
+   const x=q*sw, y=r*sh, cx=x+sw/2, cy=y+sh/2, R1=s*.45*k;
+   if(p.variant==='jaal'){
+    o+=`<path d="M${n(cx)} ${n(y)} Q${n(x+sw)} ${n(cy)} ${n(cx)} ${n(y+sh)} Q${n(x)} ${n(cy)} ${n(cx)} ${n(y)} Z" ${f((r+q)%2?a:b)}/>`;
+    o+=renderActiveLayersAt(cx,cy,R1*0.44,p.rot,p,R,r+q);
+   }else{
+    o+=`<rect x="${n(x)}" y="${n(y)}" width="${n(sw)}" height="${n(sh)}" rx="${rx}" ${f((r+q)%2?a:b)}/>`;
+    o+=`<polygon points="${pts(8,R1,R1*.62)}" transform="translate(${n(cx)} ${n(cy)}) rotate(${p.rot})" ${f(c)}/>`;
+    if(p.inbuilt) o+=putRaw(cx,cy,R1*.42,p.rot+22.5,d,p,p.shape);
+   }
+  }
+  return o;
+ },
 
-    function loadProject() {
-        const data = localStorage.getItem('tastaj_save');
-        if (data) {
-            const state = JSON.parse(data);
-            document.getElementById('engine-select').value = state.engine;
-            document.getElementById('seed-input').value = state.seed;
-            document.getElementById('col1').value = state.col1;
-            document.getElementById('col2').value = state.col2;
-            document.getElementById('col3').value = state.col3;
-            render();
-        }
-    }
+ grid(p,R){
+  let o='',i=0, mult=p.variant==='microdot'?0.55:1;
+  const stepX=Math.max(16,p.cell*mult+p.gapX), stepY=Math.max(16,p.cell*mult+p.gapY), cols=Math.max(2,Math.round(p.W/stepX)), rows=Math.max(2,Math.round(p.H/stepY)), sw=p.W/cols, sh=p.H/rows, s=Math.min(sw,sh);
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+   let x=c*sw+sw/2+(p.offset&&(r&1)?sw/2:0); if(x>=p.W) x-=p.W;
+   const y=r*sh+sh/2, rr=s/2*(p.size/100)*(p.variant==='microdot'?0.32:1)*(p.uniformGap?1:(1-(p.sizeR/100)*R())), rot=p.rot+(p.uniformGap?0:(R()-.5)*3.6*p.rotR);
+   if(p.variant==='microdot') o+=put(x,y,rr,rot,col(p,R,i++,r,c),p,'circle');
+   else o+=renderActiveLayersAt(x,y,rr,rot,p,R,i++);
+  }
+  return o;
+ },
 
-    // Mock Render Function
-    function render() {
-        const engine = document.getElementById('engine-select').value;
-        const canvas = document.getElementById('canvas');
-        if(engine !== 'blank') {
-            canvas.innerHTML = `<div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background: ${document.getElementById('col1').value}; color: ${document.getElementById('col3').value};">Engine: ${engine.toUpperCase()}</div>`;
-        }
-    }
+ waves(p,R){
+  let o='',i=0, rowStep=Math.max(20,p.cell*0.55+p.gapY), rows=Math.max(3,Math.round(p.H/rowStep)), stepY=p.H/rows, colStep=Math.max(24,p.cell*1.2+p.gapX), cols=Math.max(2,Math.round(p.W/colStep)), wl=p.W/cols;
+  for(let r=0;r<rows;r++){
+   const y=r*stepY+stepY*.5, amp=stepY*.38*(p.size/70)*(p.uniformGap?1:(1-(p.sizeR/100)*R())), cl=col(p,R,i++,r,0);
+   let d=`M0 ${n(y)}`;
+   for(let c=0;c<cols;c++){const x0=c*wl, xm=x0+wl*.25, x1=x0+wl*.5, xm2=x0+wl*.75, x2=x0+wl;d+=p.variant==='scallop'?` A${n(wl/2)} ${n(amp*1.35)} 0 0 1 ${n(x2)} ${n(y)}`:` Q${n(xm)} ${n(y-amp)} ${n(x1)} ${n(y)} Q${n(xm2)} ${n(y+amp)} ${n(x2)} ${n(y)}`;}
+   o+=p.outline||p.variant==='ribbon_wave'?`<path d="${d}" fill="none" stroke="${cl}" stroke-width="${n(p.sw*(p.variant==='ribbon_wave'?1.8:1))}"/>`:`<path d="${d} V${n(p.H)} H0 Z" fill="${cl}"/>`;
+  }
+  return o;
+ },
 
-    // Initial render
-    render();
+ damask(p,R){return G.floral({...p,variant:'scallop_bloom'},R)},
+ paisley(p,R){return G.grid({...p},R)},
+ gingham(p,R){return G.argyle({...p,variant:'argyle_clean'},R)},
+ patchwork(p,R){return G.grid({...p,variant:'polka',offset:false},R)},
+ tribal(p,R){return G.grid({...p,variant:'polka'},R)},
+ tropical(p,R){return G.floral({...p,variant:'blockprint'},R)},
+ abstract(p,R){return G.grid({...p,variant:'polka'},R)},
+ ombre(p,R){return G.grid({...p,variant:'polka'},R)},
+ scatter(p,R){return G.grid({...p,variant:'polka',offset:true},R)},
+ chevron(p,R){return G.waves({...p,variant:'ribbon_wave'},R)},
+ mosaic(p,R){return G.patchwork(p,R)},
+
+ valentine(p,R){
+  const [bg,c1,c2,c3]=p.cols, k=p.size/72;
+  let o=`<rect width="${p.W}" height="${p.H}" fill="${bg}"/>`;
+  if(p.variant==='gridlove') return o+G.floral({...p,variant:'ditsy'},R);
+  for(let i=0;i<32;i++){
+   const sh=p.variant==='roses'&&i%2===0?'fl_6':`hrt_${(i%120)+1}`;
+   o+=putRaw(R()*p.W,R()*p.H,(10+R()*26)*k,R()*40-20,[c1,c2,c3][i%3],p,sh);
+  }
+  return o;
+ },
+
+ badge(p,R){
+  const [bg,a,b,c]=p.cols, cx=p.W/2, cy=p.H/2, rad=Math.min(p.W,p.H)*0.34*(p.size/72);
+  let o=`<rect width="${p.W}" height="${p.H}" fill="${bg}"/>`;
+  o+=`<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(rad)}" fill="${a}" stroke="${c}" stroke-width="${n(p.sw)}"/>`;
+  o+=renderActiveLayersAt(cx,cy,rad*.42,p.rot,p,R,0);
+  return o;
+ },
+
+ border(p,R){
+  const [bg,a,b,c]=p.cols, pad=Math.min(p.W,p.H)*(0.07+p.margin/120), s=p.cell*.65;
+  let o=`<rect width="${p.W}" height="${p.H}" fill="${bg}"/>`;
+  o+=`<rect x="${n(pad)}" y="${n(pad)}" width="${n(p.W-pad*2)}" height="${n(p.H-pad*2)}" fill="none" stroke="${a}" stroke-width="${n(p.sw)}"/>`;
+  const stepsX=Math.max(2,Math.floor((p.W-pad*3)/s)), stepsY=Math.max(2,Math.floor((p.H-pad*3)/s));
+  for(let i=1;i<stepsX;i++){const x=pad*1.5+(p.W-pad*3)*(i/stepsX);o+=putRaw(x,pad,s*.28,p.rot,c,p,p.shape);o+=putRaw(x,p.H-pad,s*.28,p.rot,c,p,p.shape);}
+  for(let j=1;j<stepsY;j++){const y=pad*1.5+(p.H-pad*3)*(j/stepsY);o+=putRaw(pad,y,s*.28,p.rot,b,p,p.shape);o+=putRaw(p.W-pad,y,s*.28,p.rot,b,p,p.shape);}
+  return o;
+ },
+
+ swatch(p,R){
+  const pad=p.W*0.05, cols=5, gap=p.W*0.02, sw=(p.W-pad*2-gap*(cols-1))/cols, sh=p.H*0.24;
+  let o=`<rect width="${p.W}" height="${p.H}" fill="#ffffff"/>`;
+  for(let i=0;i<5;i++){
+   const x=pad+i*(sw+gap), y=pad;
+   o+=`<rect x="${n(x)}" y="${n(y)}" width="${n(sw)}" height="${n(sh)}" rx="12" fill="${p.cols[i]}" stroke="#cbd5e1"/>`;
+   o+=`<text x="${n(x+sw/2)}" y="${n(y+sh+26)}" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="16" fill="#0f172a">${COLN[i]}</text>`;
+   o+=`<text x="${n(x+sw/2)}" y="${n(y+sh+48)}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="14" fill="#475569">${p.cols[i].toUpperCase()}</text>`;
+  }
+  if(p.variant==='brand'){
+   const sy=pad+sh+74, sh2=p.H-sy-pad;
+   o+=`<g transform="translate(${n(pad)} ${n(sy)})"><clipPath id="swClip"><rect width="${n(p.W-pad*2)}" height="${n(sh2)}" rx="14"/></clipPath><g clip-path="url(#swClip)"><rect width="${n(p.W-pad*2)}" height="${n(sh2)}" fill="${p.cols[0]}"/>${G.floral({...p,W:p.W-pad*2,H:sh2,seamless:false},R)}</g></g>`;
+  }
+  return o;
+ }
+};
+
+function populateVariants(){
+ const m=$('#mode').value, list=VARIANTS[m]||[{v:'standard',l:'Standard'}];
+ $('#variant').innerHTML=list.map(x=>`<option value="${x.v}">${x.l}</option>`).join('');
+}
+
+function state(){
+ const seamless=$('#seamless').checked;
+ if(seamless) $('#ratio').value='1';
+ const ratio=seamless?1:+$('#ratio').value;
+ const p={
+  mode:$('#mode').value,variant:$('#variant').value,shape:$('#shape').value,
+  order:$('#order').value,outline:$('#outline').checked,offset:$('#offset').checked,
+  transp:$('#transp').checked,clip:$('#clip').checked,uniformGap:$('#uniformGap').checked,
+  inbuilt:$('#inbuiltToggle').checked,manualMode:$('#manualMode').checked,seamless,
+  seed:+$('#seed').value||1,ratio,cols:[0,1,2,3,4].map(i=>$('#c'+i).value)
+ };
+ SL.forEach(s=>p[s[0]]=+$('#'+s[0]).value);
+ p.W=1200; p.H=seamless?1200:Math.round(1200/ratio);
+ return p;
+}
+
+function build(p,w=p.W,h=p.H){
+ elCounter=0;
+ const isFullScene=['valentine','badge','border','swatch'].includes(p.mode);
+ const bg=p.transp?'':(isFullScene?'':`<rect width="${p.W}" height="${p.H}" fill="${p.cols[0]}"/>`);
+ const mPx=(p.seamless||isFullScene||p.mode==='blank_studio')?0:Math.round(Math.min(p.W,p.H)*(p.margin/100));
+ const innerW=p.W-mPx*2, innerH=p.H-mPx*2;
+ const body=G[p.mode]({...p,W:innerW,H:innerH},rng(p.seed));
+ let content=mPx>0?`<g transform="translate(${mPx} ${mPx})">${body}</g>`:body;
+ if(p.clip){
+  const rx=mPx>0?n(p.curve*0.4):0;
+  content=`<clipPath id="cv"><rect x="${mPx}" y="${mPx}" width="${innerW}" height="${innerH}" rx="${rx}"/></clipPath><g clip-path="url(#cv)">${content}</g>`;
+ }
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${p.W} ${p.H}" width="${w}" height="${h}">${bg}${content}</svg>`;
+}
+
+// ==========================================
+// CORNER-TO-CORNER DRAG SELECT & MULTI-MOVE
+// ==========================================
+const stage=$('#stage');
+const marquee=$('#marqueeBox');
+
+stage.addEventListener('pointerdown',e=>{
+ if(!$('#manualMode').checked) return;
+ const svg=stage.querySelector('svg'); if(!svg) return;
+ const el=e.target.closest('.editable-el');
+
+ // Case A: Clicked an element -> select & drag element(s)
+ if(el){
+  e.preventDefault();
+  const uid=el.dataset.uid;
+  if(e.shiftKey){
+   if(selectedUids.has(uid)) selectedUids.delete(uid);
+   else selectedUids.add(uid);
+  }else if(!selectedUids.has(uid)){
+   selectedUids=new Set([uid]);
+  }
+  updateSelBadge();
+  const pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY;
+  const sp=pt.matrixTransform(svg.getScreenCTM().inverse());
+  const snapshots=new Map();
+  selectedUids.forEach(id=>{
+   if(id.startsWith('blk_add_')){
+    const it=blankAddedItems.find(x=>x.id===id);
+    if(it) snapshots.set(id,{type:'blank',item:it,ox:it.x,oy:it.y});
+   }else{
+    const ov=manualEdits.get(id)||{dx:0,dy:0,deleted:false};
+    snapshots.set(id,{type:'edit',dx:ov.dx,dy:ov.dy,deleted:ov.deleted});
+   }
+  });
+  dragState={mode:'move',startX:sp.x,startY:sp.y,snapshots};
+  render();
+  return;
+ }
+
+ // Case B: Clicked empty canvas -> drag box from one corner to another to multi-select!
+ e.preventDefault();
+ dragState={
+  mode:'marquee',
+  startClientX:e.clientX,
+  startClientY:e.clientY,
+  curClientX:e.clientX,
+  curClientY:e.clientY,
+  additive:e.shiftKey
+ };
+ marquee.style.left=e.clientX+'px';
+ marquee.style.top=e.clientY+'px';
+ marquee.style.width='0px';
+ marquee.style.height='0px';
+ marquee.style.display='block';
+});
+
+window.addEventListener('pointermove',e=>{
+ if(!dragState) return;
+ if(dragState.mode==='marquee'){
+  dragState.curClientX=e.clientX;
+  dragState.curClientY=e.clientY;
+  const left=Math.min(dragState.startClientX,e.clientX);
+  const top=Math.min(dragState.startClientY,e.clientY);
+  const w=Math.abs(e.clientX-dragState.startClientX);
+  const h=Math.abs(e.clientY-dragState.startClientY);
+  marquee.style.left=left+'px';
+  marquee.style.top=top+'px';
+  marquee.style.width=w+'px';
+  marquee.style.height=h+'px';
+  return;
+ }
+ const svg=stage.querySelector('svg'); if(!svg) return;
+ const pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY;
+ const sp=pt.matrixTransform(svg.getScreenCTM().inverse());
+ const ddx=sp.x-dragState.startX, ddy=sp.y-dragState.startY;
+ dragState.snapshots.forEach((snap,id)=>{
+  if(snap.type==='blank'){
+   snap.item.x=snap.ox+ddx;
+   snap.item.y=snap.oy+ddy;
+  }else{
+   manualEdits.set(id,{dx:snap.dx+ddx,dy:snap.dy+ddy,deleted:snap.deleted});
+  }
+ });
+ render();
+});
+
+window.addEventListener('pointerup',e=>{
+ if(!dragState) return;
+ if(dragState.mode==='marquee'){
+  marquee.style.display='none';
+  const r1=Math.min(dragState.startClientX,e.clientX);
+  const r2=Math.max(dragState.startClientX,e.clientX);
+  const t1=Math.min(dragState.startClientY,e.clientY);
+  const t2=Math.max(dragState.startClientY,e.clientY);
+  if(!dragState.additive) selectedUids.clear();
+  if(Math.hypot(r2-r1,t2-t1)<6){
+   // Simple click on empty area clears selection unless shift held
+   if(!dragState.additive) selectedUids.clear();
+  }else{
+   stage.querySelectorAll('.editable-el').forEach(el=>{
+    const b=el.getBoundingClientRect();
+    const overlaps=!(b.right<r1||b.left>r2||b.bottom<t1||b.top>t2);
+    if(overlaps&&el.dataset.uid) selectedUids.add(el.dataset.uid);
+   });
+  }
+  updateSelBadge();
+  render();
+  msg(`${selectedUids.size} item(s) selected`);
+ }
+ dragState=null;
+});
+
+let tick;
+function render(){
+ cancelAnimationFrame(tick);
+ tick=requestAnimationFrame(()=>{
+  SL.forEach(s=>$('#v_'+s[0]).textContent=$('#'+s[0]).value);
+  const p=state();
+  $('#ratio').disabled=p.seamless;
+  $('#stage').innerHTML=build(p);
+  fit(); info();
+ });
+}
+function fit(){const b=$('#box'),r=+$('#ratio').value;let w=b.clientWidth-4,h=w/r;if(h>b.clientHeight-4){h=b.clientHeight-4;w=h*r}const s=$('#stage');s.style.width=n(w)+'px';s.style.height=n(h)+'px'}
+function info(){const w=+$('#expW').value,h=Math.round(w/+$('#ratio').value);$('#dim').textContent=`${w} × ${h} px · ${(w*h/1e6).toFixed(1)} MP`;$('#size').textContent=`${$('#seamless').checked?'Seamless 1:1 Tile':'Canvas '+$('#ratio').selectedOptions[0].text} · ${$('#mode').selectedOptions[0].text}`}
+const msg=t=>$('#msg').textContent=t;
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+$('#dSvg').onclick=()=>{const p=state();save(new Blob([build(p)],{type:'image/svg+xml'}),`TasTaj-Studio-${p.mode}-${p.seed}.svg`);msg('Vector SVG downloaded')};
+async function raster(type){
+ const p=state(),w=+$('#expW').value,h=Math.round(w/p.ratio);if(type==='jpg')p.transp=false;
+ msg('Rendering '+w+' px...');await new Promise(r=>setTimeout(r,40));
+ const url=URL.createObjectURL(new Blob([build(p,w,h)],{type:'image/svg+xml'}));
+ try{const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);
+  const blob=await new Promise(r=>cv.toBlob(r,type==='jpg'?'image/jpeg':'image/png',.95));if(!blob)throw 0;
+  save(blob,`TasTaj-Studio-${p.mode}-${p.seed}-${w}px.${type}`);msg(type.toUpperCase()+' downloaded');
+ }catch(e){msg('Size too large for browser memory. Try 4000px or SVG.')}
+ URL.revokeObjectURL(url);
+}
+$('#dPng').onclick=()=>raster('png');$('#dJpg').onclick=()=>raster('jpg');
+
+const h2x=(h,s,l)=>{s/=100;l/=100;const a=s*Math.min(l,1-l),f=k=>{const x=(k+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(x-3,9-x,1)))).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)};
+const setCols=a=>{a.forEach((c,i)=>$('#c'+i).value=c);updateShapePreview();renderLayersUI()};
+$('#rpal').onclick=()=>{const h=Math.random()*360,dark=Math.random()<.5,st=[30,60,150,200][Math.random()*4|0];setCols([h2x(h,30+Math.random()*30,dark?12+Math.random()*8:90+Math.random()*6),h2x(h+st*0,70,dark?62:45),h2x(h+st,65,dark?72:55),h2x(h+st*2,60,dark?50:35),h2x(h-st,75,dark?82:65)]);render()};
+$('#shuffle').onclick=()=>{$('#seed').value=1+Math.random()*99998|0;manualEdits.clear();selectedUids.clear();updateSelBadge();render()};
+$('#darkToggle').onclick=()=>{document.body.classList.toggle('dark');$('#darkToggle').textContent=document.body.classList.contains('dark')?'Light Mode':'Dark Mode'};
+
+// Presets
+const TH={
+ 'Ajrak Indigo':{mode:'ajrak',variant:'rosette_grid',shape:'star8',cols:['#f3efe6','#1b365d','#9e2a2b','#fbf8f1','#d4a373'],cell:115,size:76},
+ 'Ajrak Paisley':{mode:'ajrak',variant:'paisley_ajrak',shape:'paisley1',cols:['#f3efe6','#9e2a2b','#1b365d','#fbf8f1','#c99a2e'],cell:115,size:78},
+ 'Java Wax Batik':{mode:'batik',variant:'wax_floral',shape:'fl_12',cols:['#3e2723','#d97706','#fef3c7','#78350f','#fbbf24'],cell:105,size:76},
+ 'Parang Batik':{mode:'batik',variant:'parang_diagonal',shape:'fl_8',cols:['#1e1b18','#b45309','#fef3c7','#78350f','#f59e0b'],cell:100,size:75},
+ 'Kawung Batik':{mode:'batik',variant:'kawung_lotus',shape:'aut_3',cols:['#271710','#d97706','#fde68a','#92400e','#fffbeb'],cell:105,size:78},
+ 'Shibori Tie-Dye':{mode:'tiedye',variant:'shibori_bullseye',shape:'circle',cols:['#ffffff','#1d4ed8','#3b82f6','#93c5fd','#06b6d4'],cell:95,size:78},
+ 'Spiral Tie-Dye':{mode:'tiedye',variant:'spiral_vortex',shape:'circle',cols:['#0f172a','#ec4899','#f59e0b','#10b981','#3b82f6'],cell:95,size:76},
+ 'Refined Ikat':{mode:'ikat',variant:'woven_motif',shape:'diamond',cols:['#f8fafc','#1e3a8a','#0284c7','#38bdf8','#0f172a'],cell:105,size:74},
+ 'Argyle Plaid':{mode:'argyle',variant:'argyle_sparkle',shape:'geo_2',cols:['#14532d','#166534','#15803d','#4ade80','#fef08a'],cell:95,size:75},
+ 'Mughal Jaal':{mode:'islamic',variant:'jaal',shape:'star8',cols:['#064e3b','#10b981','#f59e0b','#fef3c7','#047857'],cell:110,size:74},
+ 'Winter Snow':{mode:'winter',variant:'snow_fall',shape:'snw_1',cols:['#0b1d36','#e0f2fe','#7dd3fc','#bae6fd','#ffffff'],cell:95,size:76},
+ 'Christmas Tree':{mode:'winter',variant:'xmas_forest',shape:'xmas_tree1',cols:['#052e16','#16a34a','#dc2626','#facc15','#86efac'],cell:105,size:78},
+ 'Autumn Leaf':{mode:'winter',variant:'autumn_leaf',shape:'aut_3',cols:['#fffbeb','#d97706','#b45309','#991b1b','#f59e0b'],cell:105,size:76},
+ 'Scallop Bloom':{mode:'floral',variant:'scallop_bloom',shape:'fl_8',cols:['#fefce8','#e11d48','#7dd3fc','#fbcfe8','#fef08a'],cell:115,size:76},
+ 'Tropical Fronds':{mode:'tropical',variant:'palms',shape:'aut_6',cols:['#ecfdf5','#059669','#0d9488','#84cc16','#064e3b'],cell:110,size:78},
+ 'Terrazzo Modern':{mode:'abstract',variant:'terrazzo',shape:'ab_14',cols:['#fafaf9','#e11d48','#0284c7','#f59e0b','#334155'],cell:100,size:74},
+ 'Pure Sunburst':{mode:'sunburst',variant:'pure_rays',shape:'star8',cols:['#0f172a','#f59e0b','#ea580c','#facc15','#fef3c7'],cell:95,size:75},
+ 'Optical Swirl':{mode:'swirl',variant:'ribbon_twist',shape:'fl_6',cols:['#090d16','#14b8a6','#38bdf8','#6366f1','#facc15'],cell:105,size:75},
+ 'Sacred Mandala':{mode:'mandala',variant:'precision',shape:'fl_8',cols:['#0f172a','#f59e0b','#10b981','#38bdf8','#fef3c7'],cell:95,size:78},
+ 'Seigaiha Waves':{mode:'waves',variant:'scallop',shape:'circle',cols:['#f0fdfa','#0f766e','#14b8a6','#5eead4','#115e59'],cell:95,size:76},
+ 'Valentine':{mode:'valentine',variant:'hearts',shape:'heart_main',cols:['#ffe4e6','#e11d48','#fb7185','#be123c','#fecdd3'],cell:90,size:74}
+};
+
+$('#themes').innerHTML=Object.keys(TH).map(k=>`<button type="button" class="chip" data-t="${k}"><i>${TH[k].cols.slice(1,4).map(c=>`<b style="background:${c}"></b>`).join('')}</i>${k}</button>`).join('');
+$('#themes').onclick=e=>{
+ const b=e.target.closest('[data-t]');if(!b)return;
+ document.querySelectorAll('.chip').forEach(el=>el.classList.remove('active'));
+ b.classList.add('active');
+ const t=TH[b.dataset.t];
+ $('#mode').value=t.mode;
+ populateVariants();
+ if(t.variant) $('#variant').value=t.variant;
+ if(t.shape){$('#shapeCat').value='all';$('#shapeSearch').value='';refreshShapeDropdown(t.shape);shapeLayers[0].shape=t.shape;}
+ setCols(t.cols);
+ [['cell',95],['gapX',0],['gapY',0],['size',75],['curve',25],['margin',0],['rot',0],['rotR',0],['sizeR',0]].forEach(([k,d])=>$('#'+k).value=t[k]??d);
+ manualEdits.clear();selectedUids.clear();updateSelBadge();
+ $('#shuffle').click();
+};
+
+$('#mode').onchange=()=>{populateVariants();manualEdits.clear();selectedUids.clear();updateSelBadge();render()};
+document.querySelector('aside').addEventListener('input',render);
+$('#order').onchange=$('#ratio').onchange=$('#expW').onchange=$('#variant').onchange=$('#seamless').onchange=$('#uniformGap').onchange=$('#inbuiltToggle').onchange=render;
+addEventListener('resize',fit);
+
+refreshShapeDropdown('star8');
+populateVariants();
+setCols(TH['Ajrak Indigo'].cols);
+$('#mode').value='ajrak';
+populateVariants();
+renderLayersUI();
+updateSelBadge();
+render();
 </script>
-
 </body>
 </html>
